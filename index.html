@@ -6,9 +6,9 @@
     <title>GM OROMEDIA | Oduu, Aadaa, Barnoota fi Teeknooloojii</title>
     <style>
         :root {
-            --primary: #d9232e; /* Diimaa */
-            --dark: #111111;    /* Gurraacha */
-            --light: #ffffff;   /* Adii */
+            --primary: #d9232e;
+            --dark: #111111;
+            --light: #ffffff;
             --gray: #f4f4f6;
             --text: #333333;
         }
@@ -23,7 +23,6 @@
             color: var(--text);
             line-height: 1.6;
         }
-        /* Header & Navigation */
         header {
             background-color: var(--dark);
             color: var(--light);
@@ -62,12 +61,11 @@
         nav a:hover {
             color: var(--primary);
         }
-        /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), #222;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://unsplash.com') center/cover;
             color: var(--light);
             text-align: center;
-            padding: 4rem 1.5rem;
+            padding: 4.5rem 1.5rem;
         }
         .hero h1 {
             font-size: 2.5rem;
@@ -88,7 +86,6 @@
             border-radius: 5px;
             font-weight: bold;
         }
-        /* Main Content */
         .container {
             max-width: 1200px;
             margin: 2rem auto;
@@ -116,6 +113,12 @@
         }
         .card:hover {
             transform: translateY(-5px);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
         }
         .card-tag {
             background: var(--primary);
@@ -146,18 +149,51 @@
             font-weight: bold;
             font-size: 0.9rem;
         }
-        /* Footer */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
         footer {
             background-color: var(--dark);
             color: #aaaaaa;
             text-align: center;
-            padding: 2rem 1rem;
+            padding: 2.5rem 1rem;
             margin-top: 3rem;
+            border-top: 4px solid var(--primary);
         }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.2rem 0;
+            flex-wrap: wrap;
+        }
+        .social-btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            color: var(--light);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .yt { background-color: #FF0000; }
+        .tg { background-color: #0088cc; }
+        .fb { background-color: #1877F2; }
         footer p {
             margin-bottom: 0.5rem;
         }
-        /* Mobile Responsive */
         @media (max-width: 768px) {
             .nav-container {
                 flex-direction: column;
@@ -182,10 +218,10 @@
             <nav>
                 <ul>
                     <li><a href="#oduu">Oduu</a></li>
+                    <li><a href="#viidiyoo">Viidiyoo</a></li>
                     <li><a href="#barnoota">Barnoota</a></li>
                     <li><a href="#aadaa">Aadaa</a></li>
-                    <li><a href="#teeknooloojii">Teeknooloojii</a></li>
-                    <li><a href="#bashannana">Bashannana</a></li>
+                    <li><a href="#walaloo">Walaloo</a></li>
                 </ul>
             </nav>
         </div>
@@ -194,15 +230,47 @@
     <section class="hero">
         <h1>Baga Nagaan Gara GM OROMEDIA Dhuftan</h1>
         <p>Madda odeeffannoo ammayyaa kan Afaan Oromoo, oduu wayitaawaa, barnoota, aadaa, teeknooloojii fi bashannana isiniif dhiyeessu.</p>
-        <a href="#oduu" class="btn">Oduu Haaraa Dubbisi</a>
+        <a href="#walaloo" class="btn">Walaloo Haaraa Dubbisi</a>
     </section>
 
     <main class="container">
         
-        <h2 class="section-title" id="oduu">Oduu fi Odeeffannoo Wayitaawaa</h2>
+        <h2 class="section-title" id="walaloo">Walaloo fi Ogbarruu</h2>
         <div class="grid">
             <article class="card">
-                <span class="card-tag">ODUU</span>
+                <span class="card-tag">WALALOO</span>
+                <div class="card-body">
+                    <h3>Walaloo Haaraa</h3>
+                    <p style="white-space: pre-line;">Kan isin beektanii
+Duruu beekkumsikoo kan hanga xurii qeensaa
+Akka warra kaanii
+Barreesseen bareechu bocolee balleessaa
+
+Daranuu
+Miira gammachuutu jachoota na saamee
+Walaloo barreessuuf jachootaan hiyyoomee</p>
+                </div>
+            </article>
+        </div>
+
+        <h2 class="section-title" id="viidiyoo">Viidiyoowwan YouTube GM OROMEDIA</h2>
+        <div class="grid">
+            <article class="card">
+                <div class="video-wrapper">
+                    <iframe src="https://youtube.com" title="YouTube video" allowfullscreen></iframe>
+                </div>
+                <div class="card-body">
+                    <h3>Sagantaa Addaa GM OROMEDIA</h3>
+                    <p>Qophii haaraa fi odeeffannoo barbaachisaa chaanaalii YouTube keenya irraa.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2 class="section-title" id="oduu">Oduu fi Suuraa Wayitaawaa</h2>
+        <div class="grid">
+            <article class="card">
+                <img src="https://unsplash.com" alt="Teeknooloojii" class="card-img">
+                <span class="card-tag">TEEKNOOLOOJII</span>
                 <div class="card-body">
                     <h3>Guddina Afaan Oromoo Miidiyaa Dijitaalaa Irratti</h3>
                     <p>Yeroo ammaa kana Afaan Oromoo teeknooloojii fi marsariitiiwwan adda addaa irratti bal'inaan fayyadamaa jira.</p>
@@ -210,16 +278,8 @@
                 </div>
             </article>
 
-            <article class="card" id="teeknooloojii">
-                <span class="card-tag">TEEKNOOLOOJII</span>
-                <div class="card-body">
-                    <h3>Barnoota Koodii fi Misooma Marsariitii</h3>
-                    <p>Dargaggoonni ogummaa dijitaalaa barachuun hojii uummachuu fi teeknooloojii guddisuu irratti hirmaachaa jiru.</p>
-                    <a href="#" class="read-more">Bal'inaan dubbisi &rarr;</a>
-                </div>
-            </article>
-
             <article class="card" id="aadaa">
+                <img src="https://unsplash.com" alt="Aadaa" class="card-img">
                 <span class="card-tag">AADAA</span>
                 <div class="card-body">
                     <h3>Duudhaa fi Aadaa Oromoo Dhalootaaf Dabarsuu</h3>
@@ -227,24 +287,13 @@
                     <a href="#" class="read-more">Bal'inaan dubbisi &rarr;</a>
                 </div>
             </article>
-        </div>
 
-        <h2 class="section-title" id="barnoota">Barnootaa fi Bashannana</h2>
-        <div class="grid">
-            <article class="card">
+            <article class="card" id="barnoota">
+                <img src="https://unsplash.com" alt="Barnoota" class="card-img">
                 <span class="card-tag">BARNOOTA</span>
                 <div class="card-body">
                     <h3>Qophii Qormaataa fi Mala Qo'annoo</h3>
                     <p>Barattootaaf qajeelfamoota qo'annoo fi odeeffannoo barnootaa qulqullina qaban.</p>
-                    <a href="#" class="read-more">Bal'inaan dubbisi &rarr;</a>
-                </div>
-            </article>
-
-            <article class="card" id="bashannana">
-                <span class="card-tag">BASHANNANA</span>
-                <div class="card-body">
-                    <h3>Aartii, Muuziqaa fi Ogbarruu Oromoo</h3>
-                    <p>Hojiiwwan aartii haaraa, walaloo fi seenaa artiistota keenyaa waliin wal baraa.</p>
                     <a href="#" class="read-more">Bal'inaan dubbisi &rarr;</a>
                 </div>
             </article>
@@ -253,9 +302,3 @@
     </main>
 
     <footer>
-        <p><strong>GM OROMEDIA</strong> &copy; 2026. Mirgi Qopheessaa Seeraan Eegamaa Dha.</p>
-        <p>Afaan Oromoo | Oduu | Barnoota | Aadaa | Teeknooloojii | Bashannana</p>
-    </footer>
-
-</body>
-</html>
