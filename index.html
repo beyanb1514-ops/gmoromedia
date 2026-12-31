@@ -23,6 +23,7 @@ h2{border-left:5px solid #d9232e;padding-left:10px;margin:2rem 0 1rem;color:#111
 .video-box{position:relative;padding-bottom:56.25%;height:0;background:#000}
 .video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .channel-box{min-height:220px;background:linear-gradient(135deg,#111,#3a0d12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;color:#fff}.channel-box strong{font-size:1.4rem}.channel-box a{margin-top:1rem;padding:.7rem 1.2rem;background:#ff0000;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold}
+.fb-share{display:inline-block;margin-top:1rem;padding:.65rem 1rem;background:#1877F2;color:#fff!important;text-decoration:none;border-radius:5px;font-weight:bold}
 footer{background:#111;color:#aaa;text-align:center;padding:2rem 1rem;margin-top:3rem;border-top:4px solid #d9232e}
 .socials{display:flex;justify-content:center;gap:1rem;margin-top:1rem;flex-wrap:wrap}
 .btn-s{padding:0.6rem 1.2rem;border-radius:5px;color:#fff;text-decoration:none;font-weight:bold}
@@ -238,5 +239,24 @@ Odeeffannoo ispoortii | Xiinxala | Oduu Kubbaa Miilaa</p>
   </div>
 </footer>
 
+
+<script>
+document.querySelectorAll('.card-body').forEach(function(body) {
+  var heading = body.querySelector('h3');
+  if (!heading || body.querySelector('.fb-share')) return;
+  var title = heading.textContent.trim();
+  var slug = heading.id || title.toLower
+    .replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+  if (!heading.id) heading.id = slug;
+  var siteUrl = 'https://beyanb1514-ops.github.io/gmoromedia/#' + encodeURIComponent(slug);
+  var link = document.createElement('a');
+  link.className = 'fb-share';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Facebook irratti Share godhi';
+  link.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(siteUrl) + '&quote=' + encodeURIComponent(title);
+  body.appendChild(link);
+});
+</script>
 </body>
 </html>
