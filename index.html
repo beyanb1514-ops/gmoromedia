@@ -245,7 +245,7 @@ document.querySelectorAll('.card-body').forEach(function(body) {
   var heading = body.querySelector('h3');
   if (!heading || body.querySelector('.fb-share')) return;
   var title = heading.textContent.trim();
-  var slug = heading.id || title.toLower
+  var slug = heading.id || title.toLowerCase()
     .replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
   if (!heading.id) heading.id = slug;
   var siteUrl = 'https://beyanb1514-ops.github.io/gmoromedia/#' + encodeURIComponent(slug);
