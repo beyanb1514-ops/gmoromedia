@@ -2,166 +2,571 @@
 <html lang="om">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta property="og:title" content="GM OROMEDIA"><meta property="og:description" content="Oduu, barnoota, aadaa, walaloo fi viidiyoo Afaan Oromoo."><meta property="og:type" content="website"><meta property="og:url" content="https://beyanb1514-ops.github.io/gmoromedia/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta property="og:title" content="GM OROMEDIA">
+<meta property="og:description" content="Oduu, barnoota, aadaa, walaloo fi hawaasa Afaan Oromoo.">
+
 <title>GM OROMEDIA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#f4f4f6;color:#333;line-height:1.6}
-header{background:#111;color:#fff;padding:1rem 5%;border-bottom:4px solid #d9232e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:1.5rem;font-weight:bold}
-.logo span{color:#d9232e}
-nav a{color:#fff;text-decoration:none;margin-left:1rem;font-weight:bold}
-.hero{background:#222;color:#fff;text-align:center;padding:3rem 1rem}
-.hero h1{margin-bottom:0.5rem}
-.container{max-width:1000px;margin:2rem auto;padding:0 1rem}
-h2{border-left:5px solid #d9232e;padding-left:10px;margin:2rem 0 1rem;color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
-.card-body{padding:1rem}
-.tag{background:#d9232e;color:#fff;font-size:0.75rem;padding:0.2rem 0.5rem;border-radius:3px;font-weight:bold;display:inline-block;margin-bottom:0.5rem}
-.card h3{margin-bottom:0.5rem;color:#111}
-.video-box{position:relative;padding-bottom:56.25%;height:0;background:#000}
-.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.channel-box{min-height:220px;background:linear-gradient(135deg,#111,#3a0d12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;color:#fff}.channel-box strong{font-size:1.4rem}.channel-box a{margin-top:1rem;padding:.7rem 1.2rem;background:#ff0000;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold}
-.fb-share{display:inline-block;margin-top:1rem;padding:.65rem 1rem;background:#1877F2;color:#fff!important;text-decoration:none;border-radius:5px;font-weight:bold}
-footer{background:#111;color:#aaa;text-align:center;padding:2rem 1rem;margin-top:3rem;border-top:4px solid #d9232e}
-.socials{display:flex;justify-content:center;gap:1rem;margin-top:1rem;flex-wrap:wrap}
-.btn-s{padding:0.6rem 1.2rem;border-radius:5px;color:#fff;text-decoration:none;font-weight:bold}
-.yt{background:#FF0000}.tg{background:#0088cc}.fb{background:#1877F2}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f6;
+color:#333;
+line-height:1.6;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px 5%;
+border-bottom:4px solid #d9232e;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+}
+
+.logo span{
+color:#d9232e;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+background:#222;
+color:white;
+text-align:center;
+padding:45px 15px;
+}
+
+.container{
+max-width:1000px;
+margin:25px auto;
+padding:0 15px;
+}
+
+h2{
+border-left:5px solid #d9232e;
+padding-left:10px;
+margin:30px 0 15px;
+color:#111;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:9px;
+overflow:hidden;
+box-shadow:0 2px 7px #ddd;
+}
+
+.card-body{
+padding:18px;
+}
+
+.tag{
+background:#d9232e;
+color:white;
+padding:4px 8px;
+border-radius:4px;
+font-size:12px;
+display:inline-block;
+margin-bottom:10px;
+}
+
+.card h3{
+color:#111;
+margin-bottom:10px;
+}
+
+.card p{
+margin-bottom:10px;
+}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:5px;
+padding:11px 15px;
+font-weight:bold;
+}
+
+.primary{
+background:#d9232e;
+color:white;
+}
+
+.secondary{
+background:#222;
+color:white;
+}
+
+input,textarea{
+width:100%;
+padding:12px;
+margin:7px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:15px;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+.auth-box{
+max-width:500px;
+margin:25px auto;
+background:white;
+padding:22px;
+border-radius:10px;
+box-shadow:0 2px 10px #ddd;
+}
+
+.auth-box h2{
+margin-top:0;
+}
+
+.auth-box button{
+width:100%;
+margin-top:10px;
+}
+
+.auth-link{
+color:#d9232e;
+font-weight:bold;
+cursor:pointer;
+}
+
+#dashboard{
+display:none;
+}
+
+.profile-box{
+background:white;
+padding:20px;
+border-radius:10px;
+margin:20px 0;
+}
+
+.post{
+background:white;
+padding:18px;
+border-radius:9px;
+margin:15px 0;
+box-shadow:0 2px 6px #ddd;
+}
+
+.post-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:12px 0;
+}
+
+.post-actions button{
+background:#eee;
+color:#222;
+}
+
+.comment{
+background:#f4f4f6;
+padding:9px;
+margin:7px 0;
+border-radius:5px;
+}
+
+.video-box{
+position:relative;
+padding-bottom:56.25%;
+height:0;
+background:black;
+}
+
+.video-box iframe{
+position:absolute;
+width:100%;
+height:100%;
+border:0;
+}
+
+.channel-box{
+min-height:220px;
+background:linear-gradient(135deg,#111,#3a0d12);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+color:white;
+}
+
+.channel-box a{
+margin-top:15px;
+padding:10px 18px;
+background:red;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+.fb-share{
+display:inline-block;
+margin-top:12px;
+padding:10px;
+background:#1877F2;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+footer{
+background:#111;
+color:#aaa;
+text-align:center;
+padding:30px 15px;
+margin-top:40px;
+border-top:4px solid #d9232e;
+}
+
+.socials{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.socials a{
+padding:9px 15px;
+border-radius:5px;
+color:white;
+text-decoration:none;
+}
+
+.yt{background:red}
+.fb{background:#1877F2}
+.tg{background:#0088cc}
+
+.message{
+margin:10px 0;
+font-weight:bold;
+color:#d9232e;
+}
+
+[dir="rtl"]{
+text-align:right;
+font-size:21px;
+margin:10px 0;
+}
+
+@media(max-width:600px){
+header{
+justify-content:center;
+text-align:center;
+}
+
+nav{
+justify-content:center;
+}
+
+.hero{
+padding:30px 12px;
+}
+
+.container{
+padding:0 10px;
+}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">GM <span>OROMEDIA</span></div>
-  <nav>
-    <a href="#duaa-jumaa">Du'aa'ii Juma'aa</a>
-    <a href="#walaloo">Walaloo</a>
-    <a href="#viidiyoo">Viidiyoo</a>
-    <a href="#oduu">Oduu</a>
-  </nav>
+<div class="logo">GM <span>OROMEDIA</span></div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#community">Hawaasa</a>
+<a href="#duaa-jumaa">Du'aa'ii</a>
+<a href="#walaloo">Walaloo</a>
+<a href="#viidiyoo">Viidiyoo</a>
+<a href="#oduu">Oduu</a>
+</nav>
 </header>
 
-<section class="hero">
-  <h1>Baga Nagaan Gara GM OROMEDIA Dhuftan</h1>
-  <p>Madda odeeffannoo Afaan Oromoo, oduu, barnoota, aadaa fi bashannana.</p>
+<section class="hero" id="home">
+<h1>Baga Nagaan Gara GM OROMEDIA Dhuftan!</h1>
+<p>Madda odeeffannoo Afaan Oromoo, oduu, barnoota, aadaa fi bashannana.</p>
+</section>
+
+<!-- ACCOUNT SYSTEM -->
+
+<section class="container" id="community">
+
+<div class="auth-box" id="auth-section">
+
+<h2>GM OROMEDIA ACCOUNT</h2>
+
+<div id="register-form">
+
+<h3>Create Account</h3>
+
+<input id="full-name" type="text" placeholder="Full Name">
+
+<input id="username" type="text" placeholder="Username">
+
+<input id="email" type="email" placeholder="Email Address">
+
+<input id="password" type="password" placeholder="Password">
+
+<input id="confirm-password" type="password" placeholder="Confirm Password">
+
+<button class="primary" onclick="registerUser()">Create Account</button>
+
+<p style="margin-top:15px">
+Account qabdaa?
+<span class="auth-link" onclick="showLogin()">Login</span>
+</p>
+
+</div>
+
+<div id="login-form" style="display:none">
+
+<h3>Login</h3>
+
+<input id="login-email" type="email" placeholder="Email Address">
+
+<input id="login-password" type="password" placeholder="Password">
+
+<button class="primary" onclick="loginUser()">Login</button>
+
+<p style="margin-top:15px">
+Account hin qabduu?
+<span class="auth-link" onclick="showRegister()">Create Account</span>
+</p>
+
+</div>
+
+<p class="message" id="auth-message"></p>
+
+</div>
+
+<!-- USER DASHBOARD -->
+
+<div id="dashboard">
+
+<div class="profile-box">
+
+<h2>My Profile</h2>
+
+<p id="profile-name"></p>
+<p id="profile-username"></p>
+<p id="profile-email"></p>
+
+<button class="secondary" onclick="logoutUser()">Logout</button>
+
+</div>
+
+<!-- CREATE POST -->
+
+<div class="card">
+<div class="card-body">
+
+<h2>Create New Post</h2>
+
+<textarea id="post-content" placeholder="Waan yaaddu hawaasaaf qooduu barbaadda?"></textarea>
+
+<button class="primary" onclick="createPost()">Publish Post</button>
+
+<p id="post-message" class="message"></p>
+
+</div>
+</div>
+
+<h2>Posts – Barruulee Hawaasaa</h2>
+
+<div id="posts-container">
+<p>Barruulee fe'aa jira...</p>
+</div>
+
+</div>
 </section>
 
 <main class="container">
-  <h2 id="duaa-jumaa">Du'aa'ii fi Ergaalee Guyyaa Juma'aa</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">DU'AA'II GUYYAA JUMAA</span>
-        <h3 id="duaa-jumaa-mubaarak">Du'aa'iiwwan fi Ergaalee Guyyaa Juma'aa</h3>
 
-        <p><strong>1. Du'aa'ii araaramaaf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ</p>
-        <p>Yaa Allaah! Badii keenya nuuf araarami, hammina keenya nurraa haqi, warra gaggaarii wajjin nu du'achiisi.</p>
+<!-- DUAA -->
 
-        <p><strong>2. Du'aa'ii rizqii bal'aa argachuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا وَاسِعًا مُبَارَكًا فِيهِ.</p>
-        <p>Yaa Allaah! Rizqii halaalaa, gaarii, bal'aa fi barakaa qabu nuuf kenni.</p>
+<h2 id="duaa-jumaa">Du'aa'ii fi Ergaalee Guyyaa Juma'aa</h2>
 
-        <p><strong>3. Du'aa'ii rakkoo keessaa bahuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ فَرِّجْ هُمُومَنَا وَنَفِّسْ كُرُوبَنَا وَيَسِّرْ أُمُورَنَا.</p>
-        <p>Yaa Allaah! Gadda keenya nuuf furi, rakkoo keenya nurraa salphisi, dhimma keenya hundas nuuf mijeessi.</p>
+<div class="grid">
+<div class="card">
+<div class="card-body">
 
-        <p><strong>4. Du'aa'ii fayyaa argachuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ اشْفِ مَرْضَانَا وَارْحَمْ مَوْتَانَا وَعَافِنَا فِي أَبْدَانِنَا.</p>
-        <p>Yaa Allaah! Dhukkubsattoota keenya fayyisi, warra du'an rahmataan qabi, qaama keenya keessatti fayyaa nuuf kenni.</p>
+<span class="tag">DU'AA'II GUYYAA JUMAA</span>
 
-        <p><strong>5. Du'aa'ii warra keenyaaf</strong></p>
-        <p dir="rtl" lang="ar">رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِينَا وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.</p>
-        <p>Yaa Rabbii keenya! Guyyaa herregni dhaabbatu nuuf, warra keenyaaf, akkasumas mu'mintoota hundaaf araarami.</p>
+<h3>Du'aa'iiwwan fi Ergaalee Guyyaa Juma'aa</h3>
 
-        <p><strong>6. Du'aa'ii qalbii tasgabbeessuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ أَنْزِلْ عَلَى قُلُوبِنَا سَكِينَتَكَ وَامْلَأْهَا نُورًا وَإِيمَانًا.</p>
-        <p>Yaa Allaah! Qalbii keenya irratti tasgabbii kee buusi, ifaa fi iimaanaan guuti.</p>
+<p><strong>1. Du'aa'ii araaramaaf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ</p>
+<p>Yaa Allaah! Badii keenya nuuf araarami, hammina keenya nurraa haqi, warra gaggaarii wajjin nu du'achiisi.</p>
 
-        <p><strong>7. Du'aa'ii Jannata argachuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ إِنَّا نَسْأَلُكَ الْجَنَّةَ وَنَعُوذُ بِكَ مِنَ النَّارِ.</p>
-        <p>Yaa Allaah! Jannata kee si kadhanna, ibidda Jahannam irraa sitti maganfanna.</p>
+<p><strong>2. Du'aa'ii rizqii bal'aaf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا وَاسِعًا مُبَارَكًا فِيهِ.</p>
+<p>Yaa Allaah! Rizqii halaalaa, gaarii, bal'aa fi barakaa qabu nuuf kenni.</p>
 
-        <p><strong>8. Du'aa'ii hojii keenya milkeessuuf</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ وَفِّقْنَا لِمَا تُحِبُّ وَتَرْضَى وَبَارِكْ لَنَا فِي أَعْمَالِنَا.</p>
-        <p>Yaa Allaah! Waan ati jaallattuu fi ittiin gammaddutti nu qajeelchi, hojii keenya keessattis barakaa nuuf godhi.</p>
+<p><strong>3. Du'aa'ii rakkoo keessaa bahuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ فَرِّجْ هُمُومَنَا وَنَفِّسْ كُرُوبَنَا وَيَسِّرْ أُمُورَنَا.</p>
+<p>Yaa Allaah! Gadda keenya nuuf furi, rakkoo keenya nurraa salphisi.</p>
 
-        <p><strong>9. Du'aa'ii warra du'aniif</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَنَوِّرْ قُبُورَهُمْ وَاجْعَلْهَا رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.</p>
-        <p>Yaa Allaah! Isaaniif araarami, rahmata godhi, awwaala isaanii ifaan guuti, awwaalli isaanii iddoo biqiltuuwwan Jannataa keessaa tokko akka ta'u godhi.</p>
+<p><strong>4. Du'aa'ii fayyaa argachuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ اشْفِ مَرْضَانَا وَارْحَمْ مَوْتَانَا وَعَافِنَا فِي أَبْدَانِنَا.</p>
+<p>Yaa Allaah! Dhukkubsattoota keenya fayyisi, warra du'an rahmataan qabi.</p>
 
-        <p><strong>10. Du'aa'ii iimaana cimsachuuf</strong></p>
-        <p dir="rtl" lang="ar">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ.</p>
-        <p>Yaa Isa qalbiiwwan garagalchu! Qalbii keenya amantii kee irratti jabeessi.</p>
+<p><strong>5. Du'aa'ii warra keenyaaf</strong></p>
+<p dir="rtl" lang="ar">رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِينَا وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.</p>
+<p>Yaa Rabbii keenya! Nuuf, warra keenyaaf, mu'mintoota hundaaf araarami.</p>
 
-        <hr style="margin:1.5rem 0;border:0;border-top:1px solid #ddd;">
-        <h4>Ergaalee Juma'aa social media'f</h4>
+<p><strong>6. Du'aa'ii qalbii tasgabbeessuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ أَنْزِلْ عَلَى قُلُوبِنَا سَكِينَتَكَ وَامْلَأْهَا نُورًا وَإِيمَانًا.</p>
+<p>Yaa Allaah! Qalbii keenya tasgabbii, ifaa fi iimaanaan guuti.</p>
 
-        <p><strong>11. JUMAA MUBAARAK ❤️</strong><br>
-        Juma'aan guyyaa gammachuu, araarama, rahmataa fi barakaa ti.<br><br>
-        Yaa Allaah! Har'a kan boo'u gammachiisi, kan dhukkubsatu fayyisi, kan rakkatu furmaataaf ga'i, kan liqii qabu liqii isaa irraa baasi, kan abdii kutate abdii isaaf haaromsi.<br><br>
-        Warra du'anis rahmata keetiin simadhu.<br><br>
-        JUMAA MUBAARAK! 🤲</p>
+<p><strong>7. Du'aa'ii Jannata argachuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ إِنَّا نَسْأَلُكَ الْجَنَّةَ وَنَعُوذُ بِكَ مِنَ النَّارِ.</p>
+<p>Yaa Allaah! Jannata kee si kadhanna, ibidda Jahannam irraa sitti maganfanna.</p>
 
-        <p><strong>12. Kadhannaa gara Rabbii</strong><br>
-        Yaa Rabbii! Waan namni si kadhatu hundumaa yoo isaaf gaarii ta'e isaaf kenni. Waan inni dhoksaan boo'aa jiru hundumaa furmaata godhiif. Waan qalbiin isaa hawwitu yoo kheeyrii ta'e isaaf milkeessi.<br><br>
-        Rabbiin du'aa'ii keenya hunda haa qeebalu. Aamiin! 🤲</p>
+<p><strong>8. Du'aa'ii hojii keenya milkeessuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ وَفِّقْنَا لِمَا تُحِبُّ وَتَرْضَى وَبَارِكْ لَنَا فِي أَعْمَالِنَا.</p>
+<p>Yaa Allaah! Hojii keenya keessatti barakaa nuuf godhi.</p>
 
-        <p><strong>13. Juma'aa kana...</strong><br>
-        Yaa Allaah!</p>
-        <ul>
-          <li>Kan hojii barbaaduuf hojii gaarii kenni.</li>
-          <li>Kan gaa'ela barbaaduuf hiriyaa jireenyaa gaarii kenni.</li>
-          <li>Kan dhukkubsatu fayyisi.</li>
-          <li>Kan rakkatuuf karaa ba'iinsaa bani.</li>
-          <li>Kan imimmaan dhangalaasu gammachuu kenni.</li>
-          <li>Kan maatii isaa dhabee kophaa hafe jajjabeessi.</li>
-          <li>Kan du'aan nu dursee deeme rahmata keetiin qabi.</li>
-        </ul>
-        <p>Aamiin Yaa Rabbal Aalamiin! 🤲</p>
+<p><strong>9. Du'aa'ii warra du'aniif</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَنَوِّرْ قُبُورَهُمْ.</p>
+<p>Yaa Allaah! Isaaniif araarami, rahmata godhi, awwaala isaanii ifaan guuti.</p>
 
-        <p><strong>14. Du'aa'ii namni hundi barbaadu</strong><br>
-        Yaa Rabbii! Waan nuti beeknuu fi hin beekne, waan nuti mul'ifnee fi dhoksine, badii keenya hunda nuuf araarami.<br><br>
-        Fuuldura keenya ifa godhi, jireenya keenya barakaa godhi, xumura keenya immoo Jannata godhi.</p>
+<p><strong>10. Du'aa'ii iimaana cimsachuuf</strong></p>
+<p dir="rtl" lang="ar">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ.</p>
+<p>Yaa Isa qalbiiwwan garagalchu! Qalbii keenya amantii kee irratti jabeessi.</p>
 
-        <p><strong>15. Juma'aa fi salawaata Nabiyyii ﷺ</strong></p>
-        <p dir="rtl" lang="ar">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.</p>
-        <p>Yaa Allaah! Nabiyyii keenya Muhammad ﷺ irratti rahmataa fi nagaa buusi.<br><br>
-        Obboloota Muslimaa! Guyyaa Juma'aa kana Nabiyyii keenya irratti salawaata buusuu hin dagatinaa.</p>
+<hr style="margin:20px 0">
 
-        <p><strong>16. Du'aa'ii maatii keenyaaf</strong><br>
-        Yaa Allaah! Maatii keenya nagaa fi jaalalaan walitti qabi. Warra keenyaaf umrii dheeraa, fayyaa, iimaanaa fi rizqii halaalaa kenni. Maatii keenya keessatti walitti bu'iinsa, jibba fi rakkoo hunda nurraa fageessi.</p>
+<h3>Ergaalee Juma'aa</h3>
 
-        <p><strong>17. Du'aa'ii fuuldura keenyaaf</strong><br>
-        Yaa Rabbii! Fuuldurri keenya akka darbe keenya caalu godhi. Guyyaa boruu keenya gammachuu, milkaa'inaa fi barakaan guuti. Waan nu miidhu nurraa fageessi; waan nu fayyadu nuuf dhiheessi.</p>
+<p><strong>11. JUMAA MUBAARAK ❤️</strong></p>
 
-        <p><strong>18. Du'aa'ii yeroo dhiphinaa</strong></p>
-        <p dir="rtl" lang="ar">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</p>
-        <p>Allaah nuuf ga'a; Inni irra caalaa kan itti hirkatamuudha.<br><br>
-        Yeroo rakkoon si mudatu abdii hin kutatin. Rabbii kee kadhadhu. Rahmanni Isaa bal'aadha.</p>
+<p>Juma'aan guyyaa gammachuu, araarama, rahmataa fi barakaa ti.</p>
 
-        <p><strong>19. Du'aa'ii Jannatul Firdausiif</strong><br>
-        Yaa Allaah! Jannatul Firdausii bakka jireenya keenya isa dhumaa godhi. Qormaata awwaalaa fi guyyaa Qiyaamaa irraa nu baraari. Guyyaa san fuula kee arguu nu qanansiisi.</p>
+<p>Yaa Allaah! Har'a kan boo'u gammachiisi, kan dhukkubsatu fayyisi, kan rakkatuuf furmaata kenni.</p>
 
-        <p><strong>20. Ergaa xumuraa Juma'aa</strong><br>
-        Juma'aan biraa nu gaheera. Alhamdulillaah!<br><br>
-        Yaa Allaah! Juma'aa kana kan nuuf jalqaba kheeyrii, kan nuuf dhuma rakkoo, kan nuuf baninsa rahmataa fi kan nuuf sababa araarama godhi.<br><br>
-        Du'aa'ii keenya qeebali. Badii keenya nuuf araarami. Warra keenya, hiriyoota keenya fi ummata Muslimaa hunda rahmata keetiin qabi.<br><br>
-        جُمُعَةٌ مُبَارَكَةٌ 🌙🤲</p>
+<p>JUMAA MUBAARAK! 🤲</p>
 
-        <p><strong>GURRAACHA MALKAА GM</strong></p>
-      </div>
-    </div>
-  </div>
+<p><strong>12. Kadhannaa gara Rabbii</strong></p>
 
-  <h2 id="walaloo">Walaloo fi Ogbarruu</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">WALALOO</span>
-        <h3 id="erga-na-baqatte">Erga na baqatte!</h3>
-        <p style="white-space:pre-line;">Nagayaan hin oollee nagaan hin bulle
+<p>Yaa Rabbii! Waan namni si kadhatu yoo isaaf gaarii ta'e isaaf kenni. Rakkoo isaa furmaata godhiif.</p>
+
+<p>Rabbiin du'aa'ii keenya haa qeebalu. Aamiin!</p>
+
+<p><strong>13. Juma'aa kana...</strong></p>
+
+<ul>
+<li>Kan hojii barbaaduuf hojii gaarii kenni.</li>
+<li>Kan gaa'ela barbaaduuf hiriyaa jireenyaa gaarii kenni.</li>
+<li>Kan dhukkubsatu fayyisi.</li>
+<li>Kan rakkatuuf karaa ba'iinsaa bani.</li>
+<li>Kan imimmaan dhangalaasu gammachuu kenni.</li>
+<li>Kan du'aan nu dursee deeme rahmata keetiin qabi.</li>
+</ul>
+
+<p>Aamiin Yaa Rabbal Aalamiin! 🤲</p>
+
+<p><strong>14. Du'aa'ii namni hundi barbaadu</strong></p>
+
+<p>Yaa Rabbii! Badii keenya hunda nuuf araarami. Fuuldura keenya ifa godhi, jireenya keenya barakaa godhi.</p>
+
+<p><strong>15. Salawaata Nabiyyii ﷺ</strong></p>
+
+<p dir="rtl" lang="ar">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.</p>
+
+<p>Obboloota Muslimaa! Guyyaa Juma'aa kana Nabiyyii keenya irratti salawaata buusuu hin dagatinaa.</p>
+
+<p><strong>16. Du'aa'ii maatii keenyaaf</strong></p>
+
+<p>Yaa Allaah! Maatii keenya nagaa fi jaalalaan walitti qabi. Fayyaa, iimaanaa fi rizqii halaalaa kenni.</p>
+
+<p><strong>17. Du'aa'ii fuuldura keenyaaf</strong></p>
+
+<p>Yaa Rabbii! Fuuldurri keenya akka darbe keenya caalu godhi. Gammachuu fi milkaa'inaan guuti.</p>
+
+<p><strong>18. Du'aa'ii yeroo dhiphinaa</strong></p>
+
+<p dir="rtl" lang="ar">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</p>
+
+<p>Allaah nuuf ga'a; Inni irra caalaa kan itti hirkatamuudha.</p>
+
+<p><strong>19. Du'aa'ii Jannatul Firdausiif</strong></p>
+
+<p>Yaa Allaah! Jannatul Firdausii bakka jireenya keenya isa dhumaa godhi.</p>
+
+<p><strong>20. Ergaa xumuraa Juma'aa</strong></p>
+
+<p>Juma'aan biraa nu gaheera. Alhamdulillaah! Du'aa'ii keenya qeebali. Badii keenya nuuf araarami.</p>
+
+<p dir="rtl" lang="ar">جُمُعَةٌ مُبَارَكَةٌ 🌙🤲</p>
+
+<p><strong>GURRAACHA MALKA GM</strong></p>
+
+</div>
+</div>
+</div>
+
+<!-- WALALOO -->
+
+<h2 id="walaloo">Walaloo fi Ogbarruu</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-body">
+
+<span class="tag">WALALOO</span>
+
+<h3 id="erga-na-baqatte">Erga na baqatte!</h3>
+
+<p style="white-space:pre-line">
+Nagayaan hin oollee nagaan hin bulle
 Erga na baqatte jiruun nattin tolle
 Jaalalliin siif qabu tan hin qabnee daangaa
 Numa dhufta jadheen dhufaatii kee eegaa
@@ -202,107 +607,148 @@ Jaalalliin siif qabu tan hin qabnee daangaa
 Numa dhufta jadheen dhufaatii kee eegaa
 Ni dhufta moon dhuftu mee naa himi dhugaa
 
-<strong>Muddee 31, 2026</strong></p>
-        <p style="margin-top:1rem;"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbeyanb1514-ops.github.io%2Fgmoromedia%2F%23erga-na-baqatte&amp;quote=Erga%20na%20baqatte!%20%2D%20Walaloo%20GM%20OROMEDIA" rel="nofollow" style="display:inline-block;padding:.65rem 1rem;background:#1877F2;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Walaloo kana Facebook irratti Share godhi &rarr;</a></p>
-      </div>
-    </div>
-  </div>
+Muddee 31, 2026
+</p>
 
-  <h2 id="viidiyoo">Viidiyoowwan YouTube</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="video-box">
-        <iframe src="https://www.youtube.com/embed/pfrl-t4xhCM" title="Irbushiniga Entertainment YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <div class="card-body">
-        <h3>Viidiyoo YouTube</h3>
-        <p><a href="https://www.youtube.com/@irbushinigaentertainment" target="_blank" rel="noopener" style="color:#d9232e;font-weight:bold;">Irbushiniga Entertainment daawwadhuu &rarr;</a></p>
-      </div>
-    </div>
-  </div>
+<p><strong>GURRAACHA MALKA GM</strong></p>
 
-  <h2 id="oduu">Oduu fi Barnoota</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">ODUU</span>
-        <h3>Guddina Afaan Oromoo Miidiyaa Dijitaalaa Irratti</h3>
-        <p>Afaan Oromoo teeknooloojii fi marsariitiiwwan adda addaa irratti bal'inaan fayyadamaa jira.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">AADAA</span>
-        <h3>Duudhaa fi Aadaa Oromoo Dhalootaaf Dabarsuu</h3>
-        <p>Sirna Gadaa, seenaa fi aadaa ummata Oromoo karaa ammayyaatiin qorachuu fi beeksisuu.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">ISPOORTII</span>
-        <h3 id="bundesliga-week-18">BUNDESLIGA GERMANY | MATCHWEEK 18</h3>
-        <p style="white-space:pre-line;"><strong>WHO WILL WIN THE BUNDESLIGA TITLE 2026/27?</strong>
-Dorgommiin Bundesliga Jarman bara 2026/27 gara sadarkaa nama hawwatuutti ce'aa jira.
+</div>
+</div>
+</div>
 
-Bayer Leverkusen qabxii 31'n liigicha dursaa jirti. Freiburg fi Borussia Dortmund qabxii 30 qaban. Bayern Munich qabxii 29'n isaan hordofaa jirti.
+<!-- YOUTUBE -->
 
-<strong>TAPHOOTA IJOO TORBEE 18FFAA</strong>
+<h2 id="viidiyoo">Viidiyoowwan YouTube</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="video-box">
+
+<iframe
+src="https://www.youtube.com/embed/pfrl-t4xhCM"
+title="Irbushiniga Entertainment"
+allowfullscreen>
+</iframe>
+
+</div>
+
+<div class="card-body">
+
+<h3>Viidiyoo YouTube</h3>
+
+<a href="https://www.youtube.com/@irbushinigaentertainment">
+Irbushiniga Entertainment daawwadhu
+</a>
+
+</div>
+</div>
+
+</div>
+
+<!-- ODUU -->
+
+<h2 id="oduu">Oduu fi Barnoota</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-body">
+<span class="tag">ODUU</span>
+<h3>Guddina Afaan Oromoo Miidiyaa Dijitaalaa Irratti</h3>
+<p>Afaan Oromoo teeknooloojii fi marsariitiiwwan adda addaa irratti bal'inaan fayyadamaa jira.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-body">
+<span class="tag">AADAA</span>
+<h3>Duudhaa fi Aadaa Oromoo</h3>
+<p>Sirna Gadaa, seenaa fi aadaa ummata Oromoo dhalootaaf dabarsuu.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-body">
+<span class="tag">ISPOORTII</span>
+
+<h3>BUNDESLIGA GERMANY | MATCHWEEK 18</h3>
+
+<p style="white-space:pre-line">
+WHO WILL WIN THE BUNDESLIGA TITLE 2026/27?
+
+Bayer Leverkusen qabxii 31'n liigicha dursaa jirti.
+Freiburg fi Borussia Dortmund qabxii 30 qaban.
+Bayern Munich qabxii 29'n isaan hordofaa jirti.
+
+TAPHOOTA IJOO:
+
 • Stuttgart vs Bayern Munich
 • Hamburger SV vs Borussia Dortmund
 • Bayer Leverkusen vs Elversberg
 • Mönchengladbach vs RB Leipzig
 • Werder Bremen vs Freiburg
 
-<strong>TOP SCORER</strong>
+TOP SCORER:
 Patrik Schick – 14 goals.
 
-Gaaffii: Bayern Munich waancaa Bundesliga bara kana injifachuu dandeessi moo Bayer Leverkusen waancaa isaa eegsifata?
+GURRAACHA MALKA GM
+</p>
 
-GURRAACHA MALKAА GM
-German Football | Match Analysis | Football News</p>
-      </div>
-    </div>
+</div>
+</div>
 
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">ISPOORTII</span>
-        <h3 id="la-liga-week-18">LA LIGA SPAIN | MATCHWEEK 18</h3>
-        <p style="white-space:pre-line;"><strong>BARCELONA WAANCaa IRRAA FAGAACHAA JIRTI!</strong>
-Dorgommiin La Liga Ispeen bara 2026/27 torbee 18ffaa gaheera.
-Barcelona qabxii 51'n liigicha dursaa jirti. Real Madrid qabxii 43'n sadarkaa lammaffaa, Atlético Madrid immoo qabxii 38'n sadarkaa sadaffaa qabattee jirti.
+<div class="card">
+<div class="card-body">
+<span class="tag">ISPOORTII</span>
 
-<strong>TAPHOOTA IJOO TORBEE 18FFAA</strong>
+<h3>LA LIGA SPAIN | MATCHWEEK 18</h3>
+
+<p style="white-space:pre-line">
+Barcelona qabxii 51'n liigicha dursaa jirti.
+Real Madrid qabxii 43'n sadarkaa lammaffaa.
+Atlético Madrid qabxii 38'n sadarkaa sadaffaa.
+
+TAPHOOTA IJOO:
+
 • Rayo Vallecano vs Atlético Madrid
 • Espanyol vs Barcelona
 • Real Madrid vs Getafe
 • Villarreal vs Sevilla
 • Real Sociedad vs Osasuna
 
-<strong>TOP SCORERS</strong>
-1. Raphinha – 24 goals
-2. Kylian Mbappé – 17 goals
+TOP SCORERS:
+Raphinha – 24 goals
+Kylian Mbappé – 17 goals
 
-Barcelona waancaa kana injifachuu dandeessi moo Real Madrid garaagarummaa qabxii jiru hir'isuu qabaachuun dorgommii kana jijjiirti?
+GURRAACHA MALKA GM
+</p>
 
-GURRAACHA MALKAА GM
-Oduu Kubbaa Miilaa | Xiinxala | Odeeffannoo Ispoortii</p>
-      </div>
-    </div>
+</div>
+</div>
 
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">ISPOORTII</span>
-        <h3 id="premier-league-week-18">ENGLISH PREMIER LEAGUE | TORBEE 18FFAA</h3>
-        <p style="white-space:pre-line;"><strong>LIVERPOOL INJIFANNOO GUDDAA GALMEESSE!</strong>
-Liverpool Aston Villa 5–2'n injifachuudhaan qabxii sadii fudhate; bu'aan kunis gara sadarkaa 4ffaatti ol kaase.
+<div class="card">
+<div class="card-body">
+<span class="tag">ISPOORTII</span>
 
-<strong>ARSENAL GARA SADARKAA OLAANAATTI!</strong>
-Arsenal Fulham 2–1'n injifachuun qabxii 41 walitti qabateera.
+<h3>ENGLISH PREMIER LEAGUE | TORBEE 18FFAA</h3>
 
-<strong>MANCHESTER CITY QABXII DHABE!</strong>
+<p style="white-space:pre-line">
+LIVERPOOL INJIFANNOO GUDDAA GALMEESSE!
+
+Liverpool Aston Villa 5–2'n injifate.
+
+ARSENAL GARA SADARKAA OLAANAATTI!
+
+Arsenal Fulham 2–1'n injifachuun qabxii 41 walitti qabate.
+
+MANCHESTER CITY QABXII DHABE!
+
 Manchester City Everton waliin 0–0 qooddachuun qabxii lama dhabde.
 
-<strong>BU'AA TAPHOOTA TORBEE 18FFAA</strong>
+BU'AA TAPHOOTA:
+
 • Hull City 0–5 Leeds United
 • Tottenham 1–1 Brighton
 • Everton 0–0 Manchester City
@@ -314,57 +760,679 @@ Manchester City Everton waliin 0–0 qooddachuun qabxii lama dhabde.
 • Aston Villa 2–5 Liverpool
 • Ipswich Town 0–4 Chelsea
 
-<strong>HAALA DORGOMMII WAANCAA</strong>
-Arsenal qabxii 41'n dursaa jira; Manchester City 35, Brighton 34, Liverpool 33 qaba.
+GURRAACHA MALKA GM
+</p>
 
-Gaaffii: Arsenal waancaa injifachuu dandeessaa moo Liverpool, Manchester City ykn kilaboonni biroo dorgommii kana jijjiiru?
+</div>
+</div>
 
-GURRAACHA MALKAА GM
-Odeeffannoo ispoortii | Xiinxala | Oduu Kubbaa Miilaa</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-body">
-        <span class="tag">FACEBOOK</span>
-        <h3>Barruu Facebook</h3>
-        <p>Barruu dhihaate Facebook irratti ilaali ykn website kana Facebook irratti qoodaa.</p>
-        <p>
-          <a href="https://www.facebook.com/share/1A6aHWJJJL/" target="_blank" rel="noopener" style="color:#1877F2;font-weight:bold;">Barruu Facebook banaa &rarr;</a>
-          &nbsp;|&nbsp;
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbeyanb1514-ops.github.io%2Fgmoromedia%2F" target="_blank" rel="noopener" style="color:#1877F2;font-weight:bold;">Facebook irratti Share godhi &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </div>
+<div class="card">
+<div class="card-body">
+<span class="tag">FACEBOOK</span>
+<h3>Barruu Facebook</h3>
+
+<a href="https://www.facebook.com/Gurraachamaalkaa">
+Facebook Gurraacha Malkaa GM
+</a>
+
+</div>
+</div>
+
+</div>
 </main>
 
 <footer>
-  <p><strong>GM OROMEDIA</strong> &copy; 2026. Mirgi Qopheessaa Seeraan Eegamaa Dha.</p>
-  <div class="socials">
-    <a href="https://www.youtube.com/@irbushinigaentertainment" target="_blank" class="btn-s yt">YouTube</a>
-    <a href="https://t.me" target="_blank" class="btn-s tg">Telegram</a>
-    <a href="https://www.facebook.com/Gurraachamaalkaa" target="_blank" class="btn-s fb">Facebook</a>
-  </div>
+
+<p><strong>GM OROMEDIA</strong> © 2027. Mirgi Qopheessaa Seeraan Eegamaa Dha.</p>
+
+<div class="socials">
+
+<a href="https://www.youtube.com/@irbushinigaentertainment" class="yt">YouTube</a>
+
+<a href="https://t.me" class="tg">Telegram</a>
+
+<a href="https://www.facebook.com/Gurraachamaalkaa" class="fb">Facebook</a>
+
+</div>
+
 </footer>
 
-
 <script>
-document.querySelectorAll('.card-body').forEach(function(body) {
-  var heading = body.querySelector('h3');
-  if (!heading || body.querySelector('.fb-share')) return;
-  var title = heading.textContent.trim();
-  var slug = heading.id || title.toLowerCase()
-    .replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
-  if (!heading.id) heading.id = slug;
-  var siteUrl = 'https://beyanb1514-ops.github.io/gmoromedia/#' + encodeURIComponent(slug);
-  var link = document.createElement('a');
-  link.className = 'fb-share';
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Facebook irratti Share godhi';
-  link.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(siteUrl) + '&quote=' + encodeURIComponent(title);
-  body.appendChild(link);
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+"https://lumhfkagcmsycqmiuejn.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_7ievKUnkZ1N-eONlOm1EjQ_Q-lbI9GY";
+
+const supabaseClient =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+// FORM SWITCHING
+
+function showLogin(){
+
+document.getElementById("register-form").style.display="none";
+
+document.getElementById("login-form").style.display="block";
+
+document.getElementById("auth-message").textContent="";
+
+}
+
+function showRegister(){
+
+document.getElementById("login-form").style.display="none";
+
+document.getElementById("register-form").style.display="block";
+
+document.getElementById("auth-message").textContent="";
+
+}
+
+// REGISTRATION
+
+async function registerUser(){
+
+const fullName =
+document.getElementById("full-name").value.trim();
+
+const username =
+document.getElementById("username").value.trim().toLowerCase();
+
+const email =
+document.getElementById("email").value.trim();
+
+const password =
+document.getElementById("password").value;
+
+const confirmPassword =
+document.getElementById("confirm-password").value;
+
+const message =
+document.getElementById("auth-message");
+
+if(!fullName || !username || !email || !password){
+
+message.textContent="Odeeffannoo hunda guuti.";
+
+return;
+
+}
+
+if(!/^[a-z0-9_]{3,20}$/.test(username)){
+
+message.textContent="Username qubee xixiqqaa, lakkoofsa ykn _ qabaachuu qaba (3-20).";
+
+return;
+
+}
+
+if(password.length < 6){
+
+message.textContent="Password yoo xiqqaate characters 6 qabaachuu qaba.";
+
+return;
+
+}
+
+if(password !== confirmPassword){
+
+message.textContent="Password wal hin fakkaatu.";
+
+return;
+
+}
+
+message.textContent="Account banamaa jira...";
+
+const {data,error} =
+await supabaseClient.auth.signUp({
+
+email:email,
+
+password:password,
+
+options:{
+
+data:{
+
+full_name:fullName,
+
+username:username
+
+}
+
+}
+
 });
+
+if(error){
+
+message.textContent=error.message;
+
+return;
+
+}
+
+if(data.session){
+
+await saveProfile(data.user);
+
+await loadDashboard(data.user);
+
+}else{
+
+message.textContent="Account uumameera! Email kee mirkaneessi; sana booda Login godhi.";
+
+}
+
+}
+
+// SAVE PROFILE
+
+async function saveProfile(user){
+
+const profile={
+
+id:user.id,
+
+full_name:user.user_metadata.full_name || "",
+
+username:user.user_metadata.username || "",
+
+avatar_url:"",
+
+bio:"",
+
+phone:""
+
+};
+
+const {error}=await supabaseClient
+.from("profiles")
+.upsert(profile,{onConflict:"id"});
+
+if(error){
+
+console.error("Profile save error:",error.message);
+
+}
+
+}
+
+// LOGIN
+
+async function loginUser(){
+
+const email =
+document.getElementById("login-email").value.trim();
+
+const password =
+document.getElementById("login-password").value;
+
+const message =
+document.getElementById("auth-message");
+
+if(!email || !password){
+
+message.textContent="Email fi Password guuti.";
+
+return;
+
+}
+
+message.textContent="Seenaa jira...";
+
+const {data,error} =
+await supabaseClient.auth.signInWithPassword({
+
+email:email,
+
+password:password
+
+});
+
+if(error){
+
+message.textContent=error.message;
+
+return;
+
+}
+
+await saveProfile(data.user);
+
+await loadDashboard(data.user);
+
+}
+
+// DASHBOARD
+
+async function loadDashboard(user){
+
+document.getElementById("auth-section").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("profile-name").textContent=
+"Full Name: "+(user.user_metadata.full_name || "");
+
+document.getElementById("profile-username").textContent=
+"Username: @"+(user.user_metadata.username || "");
+
+document.getElementById("profile-email").textContent=
+"Email: "+(user.email || "");
+
+loadPosts();
+
+}
+
+// LOGOUT
+
+async function logoutUser(){
+
+const {error}=await supabaseClient.auth.signOut();
+
+if(error){
+
+alert(error.message);
+
+return;
+
+}
+
+location.reload();
+
+}
+
+// CREATE POST
+
+async function createPost(){
+
+const content=
+document.getElementById("post-content").value.trim();
+
+const message=
+document.getElementById("post-message");
+
+if(!content){
+
+message.textContent="Barruu kee barreessi.";
+
+return;
+
+}
+
+const {data:{user}}=
+await supabaseClient.auth.getUser();
+
+if(!user){
+
+message.textContent="Dura Login godhi.";
+
+return;
+
+}
+
+message.textContent="Maxxansaa jira...";
+
+const {error}=
+await supabaseClient
+.from("posts")
+.insert({
+
+user_id:user.id,
+
+content:content,
+
+media_url:null,
+
+media_type:null
+
+});
+
+if(error){
+
+message.textContent="Dogoggora: "+error.message;
+
+return;
+
+}
+
+document.getElementById("post-content").value="";
+
+message.textContent="Barruun kee milkaa'inaan maxxanfameera!";
+
+loadPosts();
+
+}
+
+// LOAD POSTS
+
+async function loadPosts(){
+
+const container=
+document.getElementById("posts-container");
+
+const {data:posts,error}=
+await supabaseClient
+.from("posts")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+
+container.innerHTML="<p>Barruulee fe'uu hin dandeenye: "+escapeHTML(error.message)+"</p>";
+
+return;
+
+}
+
+if(!posts || posts.length===0){
+
+container.innerHTML="<p>Ammaaf barruun hin maxxanfamne. Barruu jalqabaa maxxansi!</p>";
+
+return;
+
+}
+
+container.innerHTML="";
+
+for(const post of posts){
+
+const card=document.createElement("div");
+
+card.className="post";
+
+card.innerHTML=`
+
+<h3>GM OROMEDIA User</h3>
+
+<p>${escapeHTML(post.content)}</p>
+
+<small>${new Date(post.created_at).toLocaleString()}</small>
+
+<div class="post-actions">
+
+<button onclick="likePost('${post.id}')">❤️ Like</button>
+
+<button onclick="showCommentForm('${post.id}')">💬 Comment</button>
+
+<button onclick="followUser('${post.user_id}')">➕ Follow</button>
+
+</div>
+
+<div id="comments-${post.id}"></div>
+
+<div id="comment-form-${post.id}"></div>
+
+`;
+
+container.appendChild(card);
+
+loadComments(post.id);
+
+}
+
+}
+
+// SAFE TEXT
+
+function escapeHTML(text){
+
+return String(text ?? "").replace(/[&<>"']/g,function(c){
+
+return {
+
+"&":"&amp;",
+
+"<":"&lt;",
+
+">":"&gt;",
+
+'"':"&quot;",
+
+"'":"&#39;"
+
+}[c];
+
+});
+
+}
+
+// LIKE
+
+async function likePost(postId){
+
+const {data:{user}}=
+await supabaseClient.auth.getUser();
+
+if(!user){
+
+alert("Like gochuuf Login godhi.");
+
+return;
+
+}
+
+const {error}=
+await supabaseClient
+.from("likes")
+.insert({
+
+post_id:postId,
+
+user_id:user.id
+
+});
+
+if(error){
+
+if(error.code==="23505"){
+
+alert("Barruu kana duraan Like gooteetta.");
+
+}else{
+
+alert(error.message);
+
+}
+
+return;
+
+}
+
+alert("Like gooteetta! ❤️");
+
+}
+
+// COMMENT FORM
+
+function showCommentForm(postId){
+
+const box=document.getElementById("comment-form-"+postId);
+
+box.innerHTML=`
+
+<textarea id="comment-input-${postId}" placeholder="Yaada kee barreessi..."></textarea>
+
+<button class="primary" onclick="sendComment('${postId}')">Send Comment</button>
+
+`;
+
+}
+
+// SEND COMMENT
+
+async function sendComment(postId){
+
+const input=document.getElementById("comment-input-"+postId);
+
+const content=input.value.trim();
+
+if(!content){
+
+alert("Yaada kee barreessi.");
+
+return;
+
+}
+
+const {data:{user}}=
+await supabaseClient.auth.getUser();
+
+if(!user){
+
+alert("Comment gochuuf Login godhi.");
+
+return;
+
+}
+
+const {error}=
+await supabaseClient
+.from("comments")
+.insert({
+
+post_id:postId,
+
+user_id:user.id,
+
+content:content
+
+});
+
+if(error){
+
+alert(error.message);
+
+return;
+
+}
+
+input.value="";
+
+loadComments(postId);
+
+}
+
+// LOAD COMMENTS
+
+async function loadComments(postId){
+
+const box=document.getElementById("comments-"+postId);
+
+if(!box)return;
+
+const {data,error}=
+await supabaseClient
+.from("comments")
+.select("*")
+.eq("post_id",postId)
+.order("created_at",{ascending:true});
+
+if(error){
+
+box.textContent="Comments fe'uu hin dandeenye.";
+
+return;
+
+}
+
+box.innerHTML="";
+
+(data || []).forEach(function(comment){
+
+const item=document.createElement("div");
+
+item.className="comment";
+
+item.textContent=comment.content;
+
+box.appendChild(item);
+
+});
+
+}
+
+// FOLLOW
+
+async function followUser(userId){
+
+const {data:{user}}=
+await supabaseClient.auth.getUser();
+
+if(!user){
+
+alert("Follow gochuuf Login godhi.");
+
+return;
+
+}
+
+if(user.id===userId){
+
+alert("Ofii kee Follow gochuu hin dandeessu.");
+
+return;
+
+}
+
+const {error}=
+await supabaseClient
+.from("followers")
+.insert({
+
+follower_id:user.id,
+
+following_id:userId
+
+});
+
+if(error){
+
+if(error.code==="23505"){
+
+alert("Nama kana duraan Follow gooteetta.");
+
+}else{
+
+alert(error.message);
+
+}
+
+return;
+
+}
+
+alert("Nama kana Follow gooteetta!");
+
+}
+
+// CHECK SESSION
+
+async function checkUser(){
+
+const {data}=
+await supabaseClient.auth.getSession();
+
+if(data.session){
+
+await loadDashboard(data.session.user);
+
+}
+
+}
+
+checkUser();
+
 </script>
+
 </body>
 </html>
