@@ -3,68 +3,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta property="og:title" content="GM OROMEDIA">
 <meta property="og:description" content="Oduu, barnoota, aadaa, walaloo fi hawaasa Afaan Oromoo.">
+
 <title>GM OROMEDIA</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f6;color:#333;line-height:1.6}
-header{background:#111;color:#fff;padding:15px 5%;border-bottom:4px solid #d9232e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif
+}
+
+body{
+ background:#f4f4f6;
+ color:#333;
+ line-height:1.6
+}
+
+header{
+ background:#111;
+ color:white;
+ padding:15px 5%;
+ border-bottom:4px solid #d9232e;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px
+}
+
 .logo{font-size:23px;font-weight:bold}
 .logo span{color:#d9232e}
+
 nav{display:flex;flex-wrap:wrap;gap:12px}
-nav a{color:#fff;text-decoration:none;font-weight:bold}
-.hero{background:#222;color:#fff;text-align:center;padding:45px 15px}
-.container{max-width:1000px;margin:25px auto;padding:0 15px}
-h2{border-left:5px solid #d9232e;padding-left:10px;margin:25px 0 15px;color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
-.card,.auth-box,.profile-box,.post{background:#fff;border-radius:9px;box-shadow:0 2px 7px #ddd}
+nav a{color:white;text-decoration:none;font-weight:bold}
+
+.hero{
+ background:#222;
+ color:white;
+ text-align:center;
+ padding:45px 15px
+}
+
+.container{
+ max-width:1000px;
+ margin:25px auto;
+ padding:0 15px
+}
+
+h2{
+ border-left:5px solid #d9232e;
+ padding-left:10px;
+ margin:25px 0 15px;
+ color:#111
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:20px
+}
+
+.card,.auth-box,.profile-box,.post{
+ background:white;
+ border-radius:9px;
+ box-shadow:0 2px 7px #ddd
+}
+
 .card{overflow:hidden}
 .card-body{padding:18px}
-.tag{background:#d9232e;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;display:inline-block;margin-bottom:10px}
-button{cursor:pointer;border:0;border-radius:5px;padding:11px 15px;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:#d9232e;color:#fff}
-.secondary{background:#222;color:#fff}
+
+.tag{
+ background:#d9232e;
+ color:white;
+ padding:4px 8px;
+ border-radius:4px;
+ font-size:12px;
+ display:inline-block;
+ margin-bottom:10px
+}
+
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:5px;
+ padding:11px 15px;
+ font-weight:bold
+}
+
+button:disabled{opacity:.5}
+
+.primary{background:#d9232e;color:white}
+.secondary{background:#222;color:white}
 .light{background:#eee;color:#222}
-input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px;font-size:15px}
+
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border:1px solid #ccc;
+ border-radius:5px;
+ font-size:15px
+}
+
 textarea{min-height:100px;resize:vertical}
-.auth-box{max-width:500px;margin:25px auto;padding:22px}
-.auth-box h2{margin-top:0}
+
+.auth-box{
+ max-width:500px;
+ margin:25px auto;
+ padding:22px
+}
+
 .auth-box button{width:100%;margin-top:10px}
-.auth-link{color:#d9232e;font-weight:bold;cursor:pointer}
+
+.auth-link{
+ color:#d9232e;
+ font-weight:bold;
+ cursor:pointer
+}
+
 #dashboard{display:none}
+
 .profile-box{padding:20px;margin:20px 0}
-.profile-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.avatar{width:105px;height:105px;border-radius:50%;object-fit:cover;background:#eee;border:3px solid #d9232e}
-.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.profile-editor{display:none;margin-top:18px;padding-top:15px;border-top:1px solid #ddd}
-.post{padding:18px;margin:15px 0;overflow-wrap:anywhere}
-.post-owner{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.post-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#eee}
-.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.comment{background:#f4f4f6;padding:9px;margin:7px 0;border-radius:5px}
+
+.profile-head{
+ display:flex;
+ align-items:center;
+ gap:18px;
+ flex-wrap:wrap
+}
+
+.avatar{
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#eee;
+ border:3px solid #d9232e
+}
+
+.profile-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px
+}
+
+.profile-editor{
+ display:none;
+ margin-top:18px;
+ padding-top:15px;
+ border-top:1px solid #ddd
+}
+
+.post{
+ padding:18px;
+ margin:15px 0;
+ overflow-wrap:anywhere
+}
+
+.post-owner{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:10px
+}
+
+.post-avatar{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#eee
+}
+
+.post-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:12px 0
+}
+
+.comment{
+ background:#f4f4f6;
+ padding:9px;
+ margin:7px 0;
+ border-radius:5px
+}
+
 .comment-form{margin-top:10px}
-.message{margin:10px 0;font-weight:bold;color:#d9232e}
-.video-box{position:relative;padding-bottom:56.25%;height:0;background:#000}
-.video-box iframe{position:absolute;width:100%;height:100%;border:0}
-footer{background:#111;color:#aaa;text-align:center;padding:30px 15px;margin-top:40px;border-top:4px solid #d9232e}
-.socials{display:flex;justify-content:center;gap:15px;margin-top:15px;flex-wrap:wrap}
-.socials a{padding:9px 15px;border-radius:5px;color:#fff;text-decoration:none}
+
+.message{
+ margin:10px 0;
+ font-weight:bold;
+ color:#d9232e
+}
+
+.post-media{
+ width:100%;
+ max-height:500px;
+ object-fit:contain;
+ border-radius:8px;
+ margin:12px 0;
+ background:#111
+}
+
+.video-box{
+ position:relative;
+ padding-bottom:56.25%;
+ height:0;
+ background:#000
+}
+
+.video-box iframe{
+ position:absolute;
+ width:100%;
+ height:100%;
+ border:0
+}
+
+footer{
+ background:#111;
+ color:#aaa;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:40px;
+ border-top:4px solid #d9232e
+}
+
+.socials{
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ margin-top:15px;
+ flex-wrap:wrap
+}
+
+.socials a{
+ padding:9px 15px;
+ border-radius:5px;
+ color:white;
+ text-decoration:none
+}
+
 .yt{background:red}
 .fb{background:#1877F2}
 .tg{background:#0088cc}
-[dir="rtl"]{text-align:right;font-size:21px;margin:10px 0}
+
+[dir="rtl"]{
+ text-align:right;
+ font-size:21px;
+ margin:10px 0
+}
+
 .hidden{display:none!important}
+
 .post-date{font-size:12px;color:#777}
+
+.media-preview{
+ max-width:100%;
+ max-height:250px;
+ margin-top:10px;
+ border-radius:8px;
+ display:none
+}
+
 @media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-.hero{padding:30px 12px}
-.container{padding:0 10px}
-.post-actions button{padding:9px 11px;font-size:13px}
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .hero{padding:30px 12px}
+ .container{padding:0 10px}
+ .post-actions button{padding:9px 11px;font-size:13px}
 }
 </style>
 </head>
@@ -72,120 +286,165 @@ nav{justify-content:center}
 <body>
 
 <header>
-  <div class="logo">GM <span>OROMEDIA</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#community">Hawaasa</a>
-    <a href="#duaa-jumaa">Du'aa'ii</a>
-    <a href="#walaloo">Walaloo</a>
-    <a href="#viidiyoo">Viidiyoo</a>
-    <a href="#oduu">Oduu</a>
-  </nav>
+ <div class="logo">GM <span>OROMEDIA</span></div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#community">Hawaasa</a>
+  <a href="#duaa-jumaa">Du'aa'ii</a>
+  <a href="#walaloo">Walaloo</a>
+  <a href="#viidiyoo">Viidiyoo</a>
+  <a href="#oduu">Oduu</a>
+ </nav>
 </header>
 
 <section class="hero" id="home">
-  <h1>Baga Nagaan Gara GM OROMEDIA Dhuftan!</h1>
-  <p>Madda odeeffannoo Afaan Oromoo, oduu, barnoota, aadaa fi bashannana.</p>
+ <h1>Baga Nagaan Gara GM OROMEDIA Dhuftan!</h1>
+ <p>Madda odeeffannoo Afaan Oromoo, oduu, barnoota, aadaa fi bashannana.</p>
 </section>
 
 <section class="container" id="community">
 
-  <div class="auth-box" id="auth-section">
-    <h2>GM OROMEDIA ACCOUNT</h2>
+<div class="auth-box" id="auth-section">
 
-    <div id="register-form">
-      <h3>Create Account</h3>
-      <input id="full-name" type="text" placeholder="Full Name" autocomplete="name">
-      <input id="username" type="text" placeholder="Username">
-      <input id="email" type="email" placeholder="Email Address" autocomplete="email">
-      <input id="password" type="password" placeholder="Password" autocomplete="new-password">
-      <input id="confirm-password" type="password" placeholder="Confirm Password" autocomplete="new-password">
+<h2>GM OROMEDIA ACCOUNT</h2>
 
-      <button class="primary" onclick="registerUser()">Create Account</button>
+<div id="register-form">
 
-      <p style="margin-top:15px">
-        Account qabdaa?
-        <span class="auth-link" onclick="showLogin()">Login</span>
-      </p>
-    </div>
+<h3>Create Account</h3>
 
-    <div id="login-form" style="display:none">
-      <h3>Login</h3>
-      <input id="login-email" type="email" placeholder="Email Address" autocomplete="username">
-      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password">
+<input id="full-name" placeholder="Full Name">
+<input id="username" placeholder="Username">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<input id="confirm-password" type="password" placeholder="Confirm Password">
 
-      <button class="primary" onclick="loginUser()">Login</button>
+<button class="primary" onclick="registerUser()">Create Account</button>
 
-      <p style="margin-top:15px">
-        Account hin qabduu?
-        <span class="auth-link" onclick="showRegister()">Create Account</span>
-      </p>
-    </div>
+<p style="margin-top:15px">
+Account qabdaa?
+<span class="auth-link" onclick="showLogin()">Login</span>
+</p>
 
-    <p class="message" id="auth-message" role="status"></p>
-  </div>
+</div>
 
-  <div id="dashboard">
+<div id="login-form" style="display:none">
 
-    <div class="profile-box">
-      <h2>My Profile</h2>
+<h3>Login</h3>
 
-      <div class="profile-head">
-        <img id="profile-avatar" class="avatar"
-        src="https://placehold.co/120x120?text=GM" alt="Profile photo">
+<input id="login-email" type="email" placeholder="Email Address">
+<input id="login-password" type="password" placeholder="Password">
 
-        <div>
-          <h3 id="profile-name">Maqaa</h3>
-          <p id="profile-username">@username</p>
-          <p id="profile-email"></p>
-          <p id="profile-bio"></p>
-          <p id="profile-phone"></p>
-        </div>
-      </div>
+<button class="primary" onclick="loginUser()">Login</button>
 
-      <div class="profile-actions">
-        <button class="primary" onclick="toggleProfileEditor()">Edit Profile</button>
-        <button class="secondary" onclick="logoutUser()">Logout</button>
-      </div>
+<p style="margin-top:15px">
+Account hin qabduu?
+<span class="auth-link" onclick="showRegister()">Create Account</span>
+</p>
 
-      <div id="profile-editor" class="profile-editor">
-        <h3>Profile kee gulaali</h3>
+</div>
 
-        <label>Suuraa profile</label>
-        <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="message" id="auth-message"></p>
 
-        <input id="edit-full-name" type="text" placeholder="Full Name">
-        <input id="edit-username" type="text" placeholder="Username">
+</div>
 
-        <textarea id="edit-bio" placeholder="Waa'ee ofii kee gabaabinaan barreessi (Bio)"></textarea>
+<div id="dashboard">
 
-        <input id="edit-phone" type="tel" placeholder="Phone Number">
+<div class="profile-box">
 
-        <button class="primary" onclick="saveProfileEdits()">Save Profile</button>
-        <button class="light" onclick="toggleProfileEditor()">Cancel</button>
+<h2>My Profile</h2>
 
-        <p id="profile-message" class="message" role="status"></p>
-      </div>
-    </div>
+<div class="profile-head">
 
-    <div class="card">
-      <div class="card-body">
-        <h2>Create New Post</h2>
+<img id="profile-avatar"
+class="avatar"
+src="https://placehold.co/120x120?text=GM"
+alt="Profile">
 
-        <textarea id="post-content" placeholder="Waan yaaddu hawaasaaf qooduu barbaadda?"></textarea>
+<div>
+<h3 id="profile-name">User</h3>
+<p id="profile-username"></p>
+<p id="profile-email"></p>
+<p id="profile-bio"></p>
+<p id="profile-phone"></p>
+</div>
 
-        <button class="primary" onclick="createPost()">Publish Post</button>
+</div>
 
-        <p id="post-message" class="message"></p>
-      </div>
-    </div>
+<div class="profile-actions">
 
-    <h2>Posts – Barruulee Hawaasaa</h2>
-    <div id="posts-container">
-      <p>Barruulee fe'aa jira...</p>
-    </div>
+<button class="primary" onclick="toggleProfileEditor()">Edit Profile</button>
+<button class="secondary" onclick="logoutUser()">Logout</button>
 
-  </div>
+</div>
+
+<div id="profile-editor" class="profile-editor">
+
+<h3>Profile kee gulaali</h3>
+
+<label>Suuraa Profile</label>
+<input id="avatar-file" type="file" accept="image/*">
+
+<input id="edit-full-name" placeholder="Full Name">
+<input id="edit-username" placeholder="Username">
+
+<textarea id="edit-bio" placeholder="Bio"></textarea>
+
+<input id="edit-phone" placeholder="Phone Number">
+
+<button class="primary" onclick="saveProfileEdits()">Save Profile</button>
+
+<button class="light" onclick="toggleProfileEditor()">Cancel</button>
+
+<p id="profile-message" class="message"></p>
+
+</div>
+</div>
+
+<!-- CREATE POST -->
+
+<div class="card">
+<div class="card-body">
+
+<h2>Create New Post</h2>
+
+<textarea id="post-content"
+placeholder="Waan yaaddu hawaasaaf qooduu barbaadda?"></textarea>
+
+<label><strong>Suuraa ykn Viidiyoo filadhu</strong></label>
+
+<input
+id="post-media"
+type="file"
+accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+onchange="previewMedia()">
+
+<img id="media-preview" class="media-preview">
+
+<video id="video-preview"
+class="media-preview"
+controls></video>
+
+<p style="font-size:13px;color:#777">
+Suuraa fi viidiyoo hanga 50 MB olkaa'uu dandeessa.
+</p>
+
+<button class="primary" id="publish-button" onclick="createPost()">
+Publish Post
+</button>
+
+<p id="post-message" class="message"></p>
+
+</div>
+</div>
+
+<h2>Posts – Barruulee Hawaasaa</h2>
+
+<div id="posts-container">
+<p>Barruulee fe'aa jira...</p>
+</div>
+
+</div>
 </section>
 
 <main class="container">
@@ -197,62 +456,38 @@ nav{justify-content:center}
 <div class="card-body">
 
 <span class="tag">DU'AA'II GUYYAA JUMAA</span>
-<h3>Du'aa'iiwwan fi Ergaalee Guyyaa Juma'aa</h3>
+
+<h3>Du'aa'iiwwan Guyyaa Juma'aa</h3>
 
 <p><strong>1. Du'aa'ii araaramaaf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ</p>
-<p>Yaa Allaah! Badii keenya nuuf araarami, hammina keenya nurraa haqi, warra gaggaarii wajjin nu du'achiisi.</p>
+<p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا</p>
+<p>Yaa Allaah! Badii keenya nuuf araarami.</p>
 
 <p><strong>2. Du'aa'ii rizqii bal'aaf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا وَاسِعًا مُبَارَكًا فِيهِ.</p>
-<p>Yaa Allaah! Rizqii halaalaa, gaarii, bal'aa fi barakaa qabu nuuf kenni.</p>
+<p dir="rtl" lang="ar">اللَّهُمَّ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا وَاسِعًا</p>
+<p>Yaa Allaah! Rizqii halaalaa fi barakaa qabu nuuf kenni.</p>
 
 <p><strong>3. Du'aa'ii rakkoo keessaa bahuuf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ فَرِّجْ هُمُومَنَا وَنَفِّسْ كُرُوبَنَا وَيَسِّرْ أُمُورَنَا.</p>
-<p>Yaa Allaah! Gadda keenya nuuf furi, rakkoo keenya nurraa salphisi.</p>
+<p dir="rtl" lang="ar">اللَّهُمَّ فَرِّجْ هُمُومَنَا وَنَفِّسْ كُرُوبَنَا</p>
+<p>Yaa Allaah! Rakkoo keenya nurraa salphisi.</p>
 
 <p><strong>4. Du'aa'ii fayyaa argachuuf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ اشْفِ مَرْضَانَا وَارْحَمْ مَوْتَانَا وَعَافِنَا فِي أَبْدَانِنَا.</p>
-<p>Yaa Allaah! Dhukkubsattoota keenya fayyisi, warra du'an rahmataan qabi.</p>
+<p dir="rtl" lang="ar">اللَّهُمَّ اشْفِ مَرْضَانَا وَارْحَمْ مَوْتَانَا</p>
+<p>Yaa Allaah! Dhukkubsattoota keenya fayyisi.</p>
 
-<p><strong>5. Du'aa'ii warra keenyaaf</strong></p>
-<p dir="rtl" lang="ar">رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِينَا وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.</p>
-<p>Yaa Rabbii keenya! Nuuf, warra keenyaaf, mu'mintoota hundaaf araarami.</p>
+<p><strong>5. Du'aa'ii Jannata argachuuf</strong></p>
+<p dir="rtl" lang="ar">اللَّهُمَّ إِنَّا نَسْأَلُكَ الْجَنَّةَ وَنَعُوذُ بِكَ مِنَ النَّارِ</p>
+<p>Yaa Allaah! Jannata kee nuuf kenni.</p>
 
-<p><strong>6. Du'aa'ii qalbii tasgabbeessuuf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ أَنْزِلْ عَلَى قُلُوبِنَا سَكِينَتَكَ وَامْلَأْهَا نُورًا وَإِيمَانًا.</p>
-<p>Yaa Allaah! Qalbii keenya tasgabbii, ifaa fi iimaanaan guuti.</p>
-
-<p><strong>7. Du'aa'ii Jannata argachuuf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ إِنَّا نَسْأَلُكَ الْجَنَّةَ وَنَعُوذُ بِكَ مِنَ النَّارِ.</p>
-<p>Yaa Allaah! Jannata kee si kadhanna, ibidda Jahannam irraa sitti maganfanna.</p>
-
-<p><strong>8. Du'aa'ii hojii keenya milkeessuuf</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ وَفِّقْنَا لِمَا تُحِبُّ وَتَرْضَى وَبَارِكْ لَنَا فِي أَعْمَالِنَا.</p>
-<p>Yaa Allaah! Hojii keenya keessatti barakaa nuuf godhi.</p>
-
-<p><strong>9. Du'aa'ii warra du'aniif</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَنَوِّرْ قُبُورَهُمْ.</p>
-<p>Yaa Allaah! Isaaniif araarami, rahmata godhi, awwaala isaanii ifaan guuti.</p>
-
-<p><strong>10. Du'aa'ii iimaana cimsachuuf</strong></p>
-<p dir="rtl" lang="ar">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ.</p>
-<p>Yaa Isa qalbiiwwan garagalchu! Qalbii keenya amantii kee irratti jabeessi.</p>
+<p><strong>6. Du'aa'ii iimaana cimsachuuf</strong></p>
+<p dir="rtl" lang="ar">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قُلُوبَنَا عَلَى دِينِكَ</p>
+<p>Yaa Allaah! Qalbii keenya amantii kee irratti jabeessi.</p>
 
 <hr style="margin:20px 0">
 
-<h3>Ergaalee Juma'aa</h3>
-<p><strong>JUMAA MUBAARAK ❤️</strong></p>
-<p>Juma'aan guyyaa gammachuu, araarama, rahmataa fi barakaa ti.</p>
-<p>Yaa Allaah! Har'a kan boo'u gammachiisi, kan dhukkubsatu fayyisi, kan rakkatuuf furmaata kenni.</p>
-<p>JUMAA MUBAARAK! 🤲</p>
+<h3>JUMAA MUBAARAK ❤️</h3>
 
-<p><strong>Du'aa'ii maatii keenyaaf</strong></p>
-<p>Yaa Allaah! Maatii keenya nagaa fi jaalalaan walitti qabi. Fayyaa, iimaanaa fi rizqii halaalaa kenni.</p>
-
-<p><strong>Salawaata Nabiyyii ﷺ</strong></p>
-<p dir="rtl" lang="ar">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.</p>
-<p>Obboloota Muslimaa! Guyyaa Juma'aa kana Nabiyyii keenya irratti salawaata buusuu hin dagatinaa.</p>
+<p>Yaa Allaah! Kan boo'u gammachiisi, kan dhukkubsatu fayyisi, kan rakkatuuf furmaata kenni.</p>
 
 <p><strong>GURRAACHA MALKA GM</strong></p>
 
@@ -267,9 +502,11 @@ nav{justify-content:center}
 <div class="card-body">
 
 <span class="tag">WALALOO</span>
+
 <h3>Erga na baqatte!</h3>
 
-<p style="white-space:pre-line">Nagayaan hin oollee nagaan hin bulle
+<p style="white-space:pre-line">
+Nagayaan hin oollee nagaan hin bulle
 Erga na baqatte jiruun nattin tolle
 Jaalalliin siif qabu tan hin qabnee daangaa
 Numa dhufta jadheen dhufaatii kee eegaa
@@ -289,28 +526,17 @@ Qabdee naa tinniftee
 Meeluu koo sukkuumtee
 Madaa koos wal'aantee
 Miidhamuu koo hubattee
-Waan danuu naan jattee
-Jaboo na gorsitee
-Miira koo jijjiirtee
-Hamilee natti hortee
-Abdii too tan duute
-Lubbuu itti hortee
 
 Kufaatii ol ka'ee
 Naa nama of se'e
-Naa yaadaan qaari'ee
 Abjuu koo hanga'ee
 Milkii koo kalaa'e
 Garaa na dhookfattee
 Duugda natti galtee
 Biiftuun baatees dhiitee
-Limixiin dhaalamtee
-Duudaa jaamaan ta'ee kunoo dhabee nagaa
-Jaalalliin siif qabu tan hin qabnee daangaa
-Numa dhufta jadheen dhufaatii kee eegaa
-Ni dhufta moon dhuftu mee naa himi dhugaa
 
-Muddee 31, 2026</p>
+Muddee 31, 2026
+</p>
 
 <p><strong>GURRAACHA MALKA GM</strong></p>
 
@@ -324,14 +550,23 @@ Muddee 31, 2026</p>
 <div class="card">
 
 <div class="video-box">
-<iframe src="https://www.youtube.com/embed/pfrl-t4xhCM" title="Irbushiniga Entertainment" allowfullscreen></iframe>
+<iframe
+src="https://www.youtube.com/embed/pfrl-t4xhCM"
+title="Irbushiniga Entertainment"
+allowfullscreen>
+</iframe>
 </div>
 
 <div class="card-body">
-<h3>Viidiyoo YouTube</h3>
-<a href="https://www.youtube.com/@irbushinigaentertainment" target="_blank" rel="noopener">Irbushiniga Entertainment daawwadhu</a>
-</div>
 
+<h3>Viidiyoo YouTube</h3>
+
+<a href="https://www.youtube.com/@irbushinigaentertainment"
+target="_blank" rel="noopener">
+Irbushiniga Entertainment daawwadhu
+</a>
+
+</div>
 </div>
 </div>
 
@@ -342,8 +577,8 @@ Muddee 31, 2026</p>
 <div class="card">
 <div class="card-body">
 <span class="tag">ODUU</span>
-<h3>Guddina Afaan Oromoo Miidiyaa Dijitaalaa Irratti</h3>
-<p>Afaan Oromoo teeknooloojii fi marsariitiiwwan adda addaa irratti bal'inaan fayyadamaa jira.</p>
+<h3>Guddina Afaan Oromoo</h3>
+<p>Afaan Oromoo teeknooloojii fi marsariitiiwwan irratti bal'inaan fayyadamaa jira.</p>
 </div>
 </div>
 
@@ -359,7 +594,10 @@ Muddee 31, 2026</p>
 <div class="card-body">
 <span class="tag">FACEBOOK</span>
 <h3>Barruu Facebook</h3>
-<a href="https://www.facebook.com/Gurraachamaalkaa" target="_blank" rel="noopener">Facebook Gurraacha Malkaa GM</a>
+<a href="https://www.facebook.com/Gurraachamaalkaa"
+target="_blank" rel="noopener">
+Facebook Gurraacha Malkaa GM
+</a>
 </div>
 </div>
 
@@ -367,720 +605,926 @@ Muddee 31, 2026</p>
 </main>
 
 <footer>
+
 <p><strong>GM OROMEDIA</strong> © 2027. Mirgi Qopheessaa Seeraan Eegamaa Dha.</p>
 
 <div class="socials">
+
 <a href="https://www.youtube.com/@irbushinigaentertainment" class="yt">YouTube</a>
+
 <a href="https://t.me" class="tg">Telegram</a>
+
 <a href="https://www.facebook.com/Gurraachamaalkaa" class="fb">Facebook</a>
+
 </div>
+
 </footer>
 
 <script>
-const SUPABASE_URL = "https://lumhfkagcmsycqmiuejn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7ievKUnkZ1N-eONlOm1EjQ_Q-lbI9GY";
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+"https://lumhfkagcmsycqmiuejn.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_7ievKUnkZ1N-eONlOm1EjQ_Q-lbI9GY";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 let currentProfile = null;
 let currentUser = null;
 
-function safeText(value){
-  return String(value ?? "");
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ })[c]);
 }
 
-function escapeHTML(value){
-  return safeText(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
-}
+// AUTH
 
 function showLogin(){
-  document.getElementById("register-form").style.display = "none";
-  document.getElementById("login-form").style.display = "block";
-  document.getElementById("auth-message").textContent = "";
+ document.getElementById("register-form").style.display="none";
+ document.getElementById("login-form").style.display="block";
+ document.getElementById("auth-message").textContent="";
 }
 
 function showRegister(){
-  document.getElementById("login-form").style.display = "none";
-  document.getElementById("register-form").style.display = "block";
-  document.getElementById("auth-message").textContent = "";
+ document.getElementById("login-form").style.display="none";
+ document.getElementById("register-form").style.display="block";
+ document.getElementById("auth-message").textContent="";
 }
 
 async function registerUser(){
-  const fullName = document.getElementById("full-name").value.trim();
-  const username = document.getElementById("username").value.trim().toLowerCase();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirm-password").value;
-  const message = document.getElementById("auth-message");
 
-  if(!fullName || !username || !email || !password){
-    message.textContent = "Odeeffannoo hunda guuti.";
-    return;
+ const fullName=document.getElementById("full-name").value.trim();
+ const username=document.getElementById("username").value.trim().toLowerCase();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const confirm=document.getElementById("confirm-password").value;
+
+ const msg=document.getElementById("auth-message");
+
+ if(!fullName||!username||!email||!password){
+  msg.textContent="Odeeffannoo hunda guuti.";
+  return;
+ }
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+  msg.textContent="Username sirrii galchi.";
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent="Password characters 6 ol qabaachuu qaba.";
+  return;
+ }
+
+ if(password!==confirm){
+  msg.textContent="Password wal hin fakkaatu.";
+  return;
+ }
+
+ msg.textContent="Account uumamaa jira...";
+
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{
+    full_name:fullName,
+    username
+   }
   }
+ });
 
-  if(!/^[a-z0-9_]{3,20}$/.test(username)){
-    message.textContent = "Username qubee xixiqqaa, lakkoofsa ykn _ qabaachuu qaba (3-20).";
-    return;
-  }
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
 
-  if(password.length < 6){
-    message.textContent = "Password yoo xiqqaate characters 6 qabaachuu qaba.";
-    return;
-  }
-
-  if(password !== confirmPassword){
-    message.textContent = "Password wal hin fakkaatu.";
-    return;
-  }
-
-  message.textContent = "Account banamaa jira...";
-
-  const {data,error} = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options:{
-      data:{
-        full_name:fullName,
-        username
-      }
-    }
-  });
-
-  if(error){
-    message.textContent = error.message;
-    return;
-  }
-
-  if(data.session && data.user){
-    await saveProfile(data.user);
-    await loadDashboard(data.user);
-  }else{
-    message.textContent = "Account uumameera! Email kee mirkaneessi; sana booda Login godhi.";
-  }
+ if(data.session){
+  await saveProfile(data.user);
+  await loadDashboard(data.user);
+ }else{
+  msg.textContent="Account uumameera! Email kee mirkaneessi; booda Login godhi.";
+ }
 }
 
 async function loginUser(){
-  const email = document.getElementById("login-email").value.trim();
-  const password = document.getElementById("login-password").value;
-  const message = document.getElementById("auth-message");
 
-  if(!email || !password){
-    message.textContent = "Email fi Password guuti.";
-    return;
-  }
+ const email=document.getElementById("login-email").value.trim();
+ const password=document.getElementById("login-password").value;
+ const msg=document.getElementById("auth-message");
 
-  message.textContent = "Seenaa jira...";
+ if(!email||!password){
+  msg.textContent="Email fi Password guuti.";
+  return;
+ }
 
-  const {data,error} = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+ msg.textContent="Seenaa jira...";
 
-  if(error){
-    message.textContent = error.message;
-    return;
-  }
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+ });
 
-  await saveProfile(data.user);
-  await loadDashboard(data.user);
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
+
+ await saveProfile(data.user);
+ await loadDashboard(data.user);
 }
 
+// PROFILE
+
 async function getProfile(user){
-  const {data,error} = await supabaseClient
-    .from("profiles")
-    .select("*")
-    .eq("id",user.id)
-    .maybeSingle();
 
-  if(error){
-    console.error("Profile loading error:",error.message);
-  }
+ const {data,error}=await supabaseClient
+ .from("profiles")
+ .select("*")
+ .eq("id",user.id)
+ .maybeSingle();
 
-  return data || {
-    id:user.id,
-    full_name:user.user_metadata?.full_name || "",
-    username:user.user_metadata?.username || "",
-    avatar_url:"",
-    bio:"",
-    phone:""
-  };
+ if(error){
+  console.error(error.message);
+ }
+
+ return data||{
+  id:user.id,
+  full_name:user.user_metadata?.full_name||"",
+  username:user.user_metadata?.username||"",
+  avatar_url:"",
+  bio:"",
+  phone:""
+ };
 }
 
 async function saveProfile(user){
-  currentProfile = await getProfile(user);
 
-  const record = {
-    id:user.id,
-    full_name:currentProfile.full_name || user.user_metadata?.full_name || "",
-    username:currentProfile.username || user.user_metadata?.username || "",
-    avatar_url:currentProfile.avatar_url || "",
-    bio:currentProfile.bio || "",
-    phone:currentProfile.phone || ""
-  };
+ currentProfile=await getProfile(user);
 
-  const {error} = await supabaseClient
-    .from("profiles")
-    .upsert(record,{onConflict:"id"});
+ const record={
+  id:user.id,
+  full_name:currentProfile.full_name||user.user_metadata?.full_name||"",
+  username:currentProfile.username||user.user_metadata?.username||"",
+  avatar_url:currentProfile.avatar_url||"",
+  bio:currentProfile.bio||"",
+  phone:currentProfile.phone||""
+ };
 
-  if(error){
-    console.error("Profile save error:",error.message);
-  }
+ const {error}=await supabaseClient
+ .from("profiles")
+ .upsert(record,{onConflict:"id"});
 
-  currentProfile = await getProfile(user);
-  return currentProfile;
+ if(error){
+  console.error("Profile:",error.message);
+ }
+
+ currentProfile=await getProfile(user);
 }
 
 async function loadDashboard(user){
-  currentUser = user;
 
-  document.getElementById("auth-section").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
+ currentUser=user;
 
-  currentProfile = await getProfile(user);
+ document.getElementById("auth-section").style.display="none";
+ document.getElementById("dashboard").style.display="block";
 
-  renderProfile(user);
-  await loadPosts();
+ currentProfile=await getProfile(user);
+
+ renderProfile(user);
+
+ await loadPosts();
 }
 
 function renderProfile(user){
-  const p = currentProfile || {};
 
-  document.getElementById("profile-name").textContent =
-    p.full_name || user.user_metadata?.full_name || "User";
+ const p=currentProfile||{};
 
-  document.getElementById("profile-username").textContent =
-    "@" + (p.username || user.user_metadata?.username || "");
+ document.getElementById("profile-name").textContent=
+ p.full_name||"User";
 
-  document.getElementById("profile-email").textContent =
-    user.email || "";
+ document.getElementById("profile-username").textContent=
+ "@"+(p.username||"");
 
-  document.getElementById("profile-bio").textContent =
-    p.bio || "";
+ document.getElementById("profile-email").textContent=
+ user.email||"";
 
-  document.getElementById("profile-phone").textContent =
-    p.phone || "";
+ document.getElementById("profile-bio").textContent=p.bio||"";
 
-  document.getElementById("profile-avatar").src =
-    p.avatar_url || "https://placehold.co/120x120?text=GM";
+ document.getElementById("profile-phone").textContent=p.phone||"";
 
-  document.getElementById("edit-full-name").value = p.full_name || "";
-  document.getElementById("edit-username").value = p.username || "";
-  document.getElementById("edit-bio").value = p.bio || "";
-  document.getElementById("edit-phone").value = p.phone || "";
+ document.getElementById("profile-avatar").src=
+ p.avatar_url||"https://placehold.co/120x120?text=GM";
+
+ document.getElementById("edit-full-name").value=p.full_name||"";
+ document.getElementById("edit-username").value=p.username||"";
+ document.getElementById("edit-bio").value=p.bio||"";
+ document.getElementById("edit-phone").value=p.phone||"";
 }
 
 function toggleProfileEditor(){
-  const editor = document.getElementById("profile-editor");
 
-  editor.style.display =
-    editor.style.display === "block" ? "none" : "block";
+ const editor=document.getElementById("profile-editor");
 
-  document.getElementById("profile-message").textContent = "";
+ editor.style.display=
+ editor.style.display==="block"?"none":"block";
 }
 
 async function saveProfileEdits(){
-  const {data:{user}} = await supabaseClient.auth.getUser();
-  const message = document.getElementById("profile-message");
 
-  if(!user){
-    message.textContent = "Dura Login godhi.";
-    return;
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ const msg=document.getElementById("profile-message");
+
+ if(!user){
+  msg.textContent="Dura Login godhi.";
+  return;
+ }
+
+ const full_name=document.getElementById("edit-full-name").value.trim();
+ const username=document.getElementById("edit-username").value.trim().toLowerCase();
+ const bio=document.getElementById("edit-bio").value.trim();
+ const phone=document.getElementById("edit-phone").value.trim();
+
+ if(!full_name||!username){
+  msg.textContent="Full Name fi Username guuti.";
+  return;
+ }
+
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+  msg.textContent="Username sirrii galchi.";
+  return;
+ }
+
+ msg.textContent="Profile olkaa'aa jira...";
+
+ let avatar_url=currentProfile?.avatar_url||"";
+
+ const file=document.getElementById("avatar-file").files[0];
+
+ if(file){
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+   msg.textContent="Suuraa JPG, PNG ykn WEBP qofa filadhu.";
+   return;
   }
 
-  const full_name = document.getElementById("edit-full-name").value.trim();
-  const username = document.getElementById("edit-username").value.trim().toLowerCase();
-  const bio = document.getElementById("edit-bio").value.trim();
-  const phone = document.getElementById("edit-phone").value.trim();
-
-  if(!full_name || !username){
-    message.textContent = "Full Name fi Username guuti.";
-    return;
+  if(file.size>3*1024*1024){
+   msg.textContent="Suuraan profile 3 MB gadi ta'uu qaba.";
+   return;
   }
 
-  if(!/^[a-z0-9_]{3,20}$/.test(username)){
-    message.textContent = "Username qubee xixiqqaa, lakkoofsa ykn _ (3-20) qofa qabaachuu qaba.";
-    return;
-  }
+  const ext=file.name.split(".").pop().toLowerCase();
+  const path=user.id+"/"+Date.now()+"."+ext;
 
-  message.textContent = "Profile olkaa'aa jira...";
-
-  let avatar_url = currentProfile?.avatar_url || "";
-  const file = document.getElementById("avatar-file").files[0];
-
-  if(file){
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-      message.textContent = "Suuraa JPG, PNG ykn WEBP qofa filadhu.";
-      return;
-    }
-
-    if(file.size > 3*1024*1024){
-      message.textContent = "Suuraan 3 MB gadi ta'uu qaba.";
-      return;
-    }
-
-    const ext = file.name.split(".").pop().toLowerCase();
-    const path = user.id + "/" + Date.now() + "." + ext;
-
-    const {error:uploadError} = await supabaseClient
-      .storage
-      .from("avatars")
-      .upload(path,file,{
-        upsert:true,
-        contentType:file.type
-      });
-
-    if(uploadError){
-      message.textContent = "Suuraa olkaa'uu hin dandeenye: " + uploadError.message;
-      return;
-    }
-
-    const {data:urlData} = supabaseClient
-      .storage
-      .from("avatars")
-      .getPublicUrl(path);
-
-    avatar_url = urlData.publicUrl;
-  }
-
-  const updates = {
-    id:user.id,
-    full_name,
-    username,
-    bio,
-    phone,
-    avatar_url
-  };
-
-  const {error} = await supabaseClient
-    .from("profiles")
-    .upsert(updates,{onConflict:"id"});
-
-  if(error){
-    message.textContent = "Profile save hin taane: " + error.message;
-    return;
-  }
-
-  const {error:authError} = await supabaseClient.auth.updateUser({
-    data:{full_name,username}
+  const {error:uploadError}=await supabaseClient.storage
+  .from("avatars")
+  .upload(path,file,{
+   upsert:true,
+   contentType:file.type
   });
 
-  if(authError){
-    console.error(authError.message);
+  if(uploadError){
+   msg.textContent="Suuraa olkaa'uu hin dandeenye: "+uploadError.message;
+   return;
   }
 
-  currentProfile = updates;
-  currentUser = user;
+  const {data:urlData}=supabaseClient.storage
+  .from("avatars")
+  .getPublicUrl(path);
 
-  renderProfile(user);
+  avatar_url=urlData.publicUrl;
+ }
 
-  document.getElementById("avatar-file").value = "";
-  message.textContent = "Profile kee milkaa'inaan haaromfameera!";
+ const updates={
+  id:user.id,
+  full_name,
+  username,
+  bio,
+  phone,
+  avatar_url
+ };
+
+ const {error}=await supabaseClient
+ .from("profiles")
+ .upsert(updates,{onConflict:"id"});
+
+ if(error){
+  msg.textContent=error.message;
+  return;
+ }
+
+ await supabaseClient.auth.updateUser({
+  data:{full_name,username}
+ });
+
+ currentProfile=updates;
+
+ renderProfile(user);
+
+ document.getElementById("avatar-file").value="";
+
+ msg.textContent="Profile milkaa'inaan haaromfameera!";
 }
 
 async function logoutUser(){
-  const {error} = await supabaseClient.auth.signOut();
 
-  if(error){
-    alert(error.message);
-    return;
-  }
+ const {error}=await supabaseClient.auth.signOut();
 
-  location.reload();
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ location.reload();
 }
+
+// MEDIA PREVIEW
+
+function previewMedia(){
+
+ const file=document.getElementById("post-media").files[0];
+
+ const image=document.getElementById("media-preview");
+ const video=document.getElementById("video-preview");
+
+ image.style.display="none";
+ video.style.display="none";
+
+ if(!file)return;
+
+ if(file.size>50*1024*1024){
+  alert("File 50 MB ol ta'uu hin qabu.");
+  document.getElementById("post-media").value="";
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+
+ if(file.type.startsWith("image/")){
+  image.src=url;
+  image.style.display="block";
+ }
+
+ else if(file.type.startsWith("video/")){
+  video.src=url;
+  video.style.display="block";
+ }
+
+ else{
+  alert("Suuraa ykn viidiyoo filadhu.");
+  document.getElementById("post-media").value="";
+ }
+}
+
+// CREATE POST WITH MEDIA
 
 async function createPost(){
-  const content = document.getElementById("post-content").value.trim();
-  const message = document.getElementById("post-message");
 
-  if(!content){
-    message.textContent = "Barruu kee barreessi.";
-    return;
+ const content=document.getElementById("post-content").value.trim();
+ const file=document.getElementById("post-media").files[0];
+
+ const msg=document.getElementById("post-message");
+ const button=document.getElementById("publish-button");
+
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ if(!user){
+  msg.textContent="Dura Login godhi.";
+  return;
+ }
+
+ if(!content&&!file){
+  msg.textContent="Barruu ykn suuraa/viidiyoo galchi.";
+  return;
+ }
+
+ if(file&&file.size>50*1024*1024){
+  msg.textContent="File 50 MB ol ta'uu hin qabu.";
+  return;
+ }
+
+ if(file&&!["image/jpeg","image/png","image/webp","video/mp4","video/webm"].includes(file.type)){
+  msg.textContent="JPG, PNG, WEBP, MP4 ykn WEBM qofa filadhu.";
+  return;
+ }
+
+ button.disabled=true;
+ msg.textContent="Maxxansaa jira...";
+
+ let media_url=null;
+ let media_type=null;
+
+ try{
+
+  if(file){
+
+   const ext=file.name.split(".").pop().toLowerCase();
+
+   const path=user.id+"/"+Date.now()+"."+ext;
+
+   const {error:uploadError}=await supabaseClient.storage
+   .from("post-media")
+   .upload(path,file,{
+    upsert:false,
+    contentType:file.type
+   });
+
+   if(uploadError){
+    throw new Error("Media upload: "+uploadError.message);
+   }
+
+   const {data:urlData}=supabaseClient.storage
+   .from("post-media")
+   .getPublicUrl(path);
+
+   media_url=urlData.publicUrl;
+
+   media_type=file.type.startsWith("image/")?"image":"video";
   }
 
-  const {data:{user}} = await supabaseClient.auth.getUser();
-
-  if(!user){
-    message.textContent = "Dura Login godhi.";
-    return;
-  }
-
-  message.textContent = "Maxxansaa jira...";
-
-  const {error} = await supabaseClient
-    .from("posts")
-    .insert({
-      user_id:user.id,
-      content,
-      media_url:null,
-      media_type:null
-    });
+  const {error}=await supabaseClient
+  .from("posts")
+  .insert({
+   user_id:user.id,
+   content,
+   media_url,
+   media_type
+  });
 
   if(error){
-    message.textContent = "Dogoggora: " + error.message;
-    return;
+   throw new Error("Post: "+error.message);
   }
 
-  document.getElementById("post-content").value = "";
-  message.textContent = "Barruun kee milkaa'inaan maxxanfameera!";
+  document.getElementById("post-content").value="";
+  document.getElementById("post-media").value="";
+
+  document.getElementById("media-preview").style.display="none";
+  document.getElementById("video-preview").style.display="none";
+
+  msg.textContent="Milkaa'inaan maxxanfameera!";
 
   await loadPosts();
+
+ }catch(error){
+
+  msg.textContent="Dogoggora: "+error.message;
+
+ }finally{
+
+  button.disabled=false;
+
+ }
 }
+
+// LOAD POSTS
 
 async function loadPosts(){
-  const container = document.getElementById("posts-container");
 
-  container.innerHTML = "<p>Barruulee fe'aa jira...</p>";
+ const container=document.getElementById("posts-container");
 
-  const {data:posts,error} = await supabaseClient
-    .from("posts")
-    .select("*")
-    .order("created_at",{ascending:false});
+ container.innerHTML="<p>Barruulee fe'aa jira...</p>";
 
-  if(error){
-    container.textContent = "Barruulee fe'uu hin dandeenye: " + error.message;
-    return;
+ const {data:posts,error}=await supabaseClient
+ .from("posts")
+ .select("*")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  container.textContent="Dogoggora: "+error.message;
+  return;
+ }
+
+ if(!posts||posts.length===0){
+  container.innerHTML="<p>Ammaaf barruun hin maxxanfamne.</p>";
+  return;
+ }
+
+ container.innerHTML="";
+
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ for(const post of posts){
+
+  const {data:owner}=await supabaseClient
+  .from("profiles")
+  .select("full_name,username,avatar_url")
+  .eq("id",post.user_id)
+  .maybeSingle();
+
+  const {data:likes}=await supabaseClient
+  .from("likes")
+  .select("user_id")
+  .eq("post_id",post.id);
+
+  let myLike=null;
+
+  if(user){
+   const result=await supabaseClient
+   .from("likes")
+   .select("id")
+   .eq("post_id",post.id)
+   .eq("user_id",user.id)
+   .maybeSingle();
+
+   myLike=result.data;
   }
 
-  if(!posts || posts.length === 0){
-    container.innerHTML = "<p>Ammaaf barruun hin maxxanfamne. Barruu jalqabaa maxxansi!</p>";
-    return;
+  let myFollow=null;
+
+  if(user&&user.id!==post.user_id){
+
+   const result=await supabaseClient
+   .from("followers")
+   .select("id")
+   .eq("follower_id",user.id)
+   .eq("following_id",post.user_id)
+   .maybeSingle();
+
+   myFollow=result.data;
   }
 
-  container.innerHTML = "";
+  const likeCount=likes?likes.length:0;
 
-  const {data:{user}} = await supabaseClient.auth.getUser();
+  const card=document.createElement("div");
+  card.className="post";
 
-  for(const post of posts){
+  const ownerName=owner?.full_name||"GM OROMEDIA User";
 
-    const {data:owner} = await supabaseClient
-      .from("profiles")
-      .select("full_name,username,avatar_url")
-      .eq("id",post.user_id)
-      .maybeSingle();
+  const ownerUsername=owner?.username?"@"+owner.username:"";
 
-    const {data:likes} = await supabaseClient
-      .from("likes")
-      .select("user_id")
-      .eq("post_id",post.id);
+  const ownerAvatar=owner?.avatar_url||
+  "https://placehold.co/120x120?text=GM";
 
-    const {data:myLike} = user
-      ? await supabaseClient
-          .from("likes")
-          .select("id")
-          .eq("post_id",post.id)
-          .eq("user_id",user.id)
-          .maybeSingle()
-      : {data:null};
+  const dateText=post.created_at?
+  new Date(post.created_at).toLocaleString():"";
 
-    const {data:myFollow} = user && user.id !== post.user_id
-      ? await supabaseClient
-          .from("followers")
-          .select("id")
-          .eq("follower_id",user.id)
-          .eq("following_id",post.user_id)
-          .maybeSingle()
-      : {data:null};
+  card.innerHTML=`
 
-    const likeCount = likes ? likes.length : 0;
-    const liked = !!myLike;
-    const following = !!myFollow;
+  <div class="post-owner">
 
-    const card = document.createElement("div");
-    card.className = "post";
+   <img class="post-avatar"
+   src="${escapeHTML(ownerAvatar)}"
+   alt="User">
 
-    const ownerName = owner?.full_name || "GM OROMEDIA User";
-    const ownerUsername = owner?.username ? "@" + owner.username : "";
-    const ownerAvatar = owner?.avatar_url || "https://placehold.co/120x120?text=GM";
+   <div>
+    <strong>${escapeHTML(ownerName)}</strong><br>
+    <small>${escapeHTML(ownerUsername)}</small>
+   </div>
 
-    const dateText = post.created_at
-      ? new Date(post.created_at).toLocaleString()
-      : "";
+  </div>
 
-    card.innerHTML = `
-      <div class="post-owner">
-        <img class="post-avatar" src="${escapeHTML(ownerAvatar)}" alt="User">
-        <div>
-          <strong>${escapeHTML(ownerName)}</strong><br>
-          <small>${escapeHTML(ownerUsername)}</small>
-        </div>
-      </div>
+  <p style="white-space:pre-wrap;margin-top:10px">
+  ${escapeHTML(post.content)}
+  </p>
 
-      <p style="white-space:pre-wrap;margin-top:10px">${escapeHTML(post.content)}</p>
+  <small class="post-date">${escapeHTML(dateText)}</small>
 
-      <small class="post-date">${escapeHTML(dateText)}</small>
+  <div class="media-area"></div>
 
-      <div class="post-actions">
-        <button class="light" data-action="like">
-          ${liked ? "❤️ Liked" : "🤍 Like"} (${likeCount})
-        </button>
+  <div class="post-actions">
 
-        <button class="light" data-action="comment">
-          💬 Comment
-        </button>
+   <button class="light" data-action="like">
+   ${myLike?"❤️ Liked":"🤍 Like"} (${likeCount})
+   </button>
 
-        ${user && user.id !== post.user_id ? `
-          <button class="light" data-action="follow">
-            ${following ? "✓ Following" : "➕ Follow"}
-          </button>
-        ` : ""}
+   <button class="light" data-action="comment">
+   💬 Comment
+   </button>
 
-        <button class="light" data-action="share">
-          🔗 Share
-        </button>
-      </div>
+   ${user&&user.id!==post.user_id?`
+   <button class="light" data-action="follow">
+   ${myFollow?"✓ Following":"➕ Follow"}
+   </button>`:""}
 
-      <div class="comments"></div>
-      <div class="comment-form"></div>
-    `;
+   <button class="light" data-action="share">
+   🔗 Share
+   </button>
 
-    card.querySelector('[data-action="like"]').onclick =
-      () => likePost(post.id);
+  </div>
 
-    card.querySelector('[data-action="comment"]').onclick =
-      () => showCommentForm(post.id,card.querySelector(".comment-form"));
+  <div class="comments"></div>
+  <div class="comment-form"></div>
 
-    const followButton = card.querySelector('[data-action="follow"]');
+  `;
 
-    if(followButton){
-      followButton.onclick = () => followUser(post.user_id);
-    }
+  // DISPLAY IMAGE OR VIDEO
 
-    card.querySelector('[data-action="share"]').onclick =
-      () => sharePost(post);
+  const mediaArea=card.querySelector(".media-area");
 
-    container.appendChild(card);
+  if(post.media_url){
 
-    await loadComments(post.id,card.querySelector(".comments"));
+   if(post.media_type==="image"){
+
+    const img=document.createElement("img");
+    img.className="post-media";
+    img.src=post.media_url;
+    img.alt="Post image";
+    img.loading="lazy";
+
+    mediaArea.appendChild(img);
+
+   }else if(post.media_type==="video"){
+
+    const video=document.createElement("video");
+    video.className="post-media";
+    video.src=post.media_url;
+    video.controls=true;
+    video.preload="metadata";
+    video.playsInline=true;
+
+    mediaArea.appendChild(video);
+   }
   }
+
+  card.querySelector('[data-action="like"]').onclick=
+  ()=>likePost(post.id);
+
+  card.querySelector('[data-action="comment"]').onclick=
+  ()=>showCommentForm(post.id,card.querySelector(".comment-form"));
+
+  const followButton=card.querySelector('[data-action="follow"]');
+
+  if(followButton){
+   followButton.onclick=()=>followUser(post.user_id);
+  }
+
+  card.querySelector('[data-action="share"]').onclick=
+  ()=>sharePost(post);
+
+  container.appendChild(card);
+
+  await loadComments(post.id,card.querySelector(".comments"));
+
+ }
+
 }
+
+// LIKE
 
 async function likePost(postId){
-  const {data:{user}} = await supabaseClient.auth.getUser();
 
-  if(!user){
-    alert("Like gochuuf Login godhi.");
-    return;
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ if(!user){
+  alert("Like gochuuf Login godhi.");
+  return;
+ }
+
+ const {data:existing,error:checkError}=await supabaseClient
+ .from("likes")
+ .select("id")
+ .eq("post_id",postId)
+ .eq("user_id",user.id)
+ .maybeSingle();
+
+ if(checkError){
+  alert(checkError.message);
+  return;
+ }
+
+ if(existing){
+
+  const {error}=await supabaseClient
+  .from("likes")
+  .delete()
+  .eq("id",existing.id);
+
+  if(error){
+   alert(error.message);
+   return;
   }
 
-  const {data:existing,error:checkError} = await supabaseClient
-    .from("likes")
-    .select("id")
-    .eq("post_id",postId)
-    .eq("user_id",user.id)
-    .maybeSingle();
+ }else{
 
-  if(checkError){
-    alert(checkError.message);
-    return;
+  const {error}=await supabaseClient
+  .from("likes")
+  .insert({
+   post_id:postId,
+   user_id:user.id
+  });
+
+  if(error){
+   alert(error.message);
+   return;
   }
+ }
 
-  if(existing){
-    const {error} = await supabaseClient
-      .from("likes")
-      .delete()
-      .eq("id",existing.id);
-
-    if(error){
-      alert(error.message);
-      return;
-    }
-  }else{
-    const {error} = await supabaseClient
-      .from("likes")
-      .insert({
-        post_id:postId,
-        user_id:user.id
-      });
-
-    if(error){
-      alert(error.message);
-      return;
-    }
-  }
-
-  await loadPosts();
+ await loadPosts();
 }
 
+// COMMENTS
+
 function showCommentForm(postId,box){
-  box.innerHTML = "";
 
-  const input = document.createElement("textarea");
-  input.placeholder = "Yaada kee barreessi...";
+ box.innerHTML="";
 
-  const button = document.createElement("button");
-  button.className = "primary";
-  button.textContent = "Send Comment";
+ const input=document.createElement("textarea");
+ input.placeholder="Yaada kee barreessi...";
 
-  button.onclick = () => sendComment(
-    postId,
-    input,
-    box.parentElement.querySelector(".comments")
-  );
+ const button=document.createElement("button");
+ button.className="primary";
+ button.textContent="Send Comment";
 
-  box.append(input,button);
+ button.onclick=()=>sendComment(
+ postId,
+ input,
+ box.parentElement.querySelector(".comments")
+ );
+
+ box.append(input,button);
 }
 
 async function sendComment(postId,input,commentsBox){
-  const content = input.value.trim();
 
-  if(!content){
-    alert("Yaada kee barreessi.");
-    return;
-  }
+ const content=input.value.trim();
 
-  const {data:{user}} = await supabaseClient.auth.getUser();
+ if(!content){
+  alert("Yaada kee barreessi.");
+  return;
+ }
 
-  if(!user){
-    alert("Comment gochuuf Login godhi.");
-    return;
-  }
+ const {data:{user}}=await supabaseClient.auth.getUser();
 
-  const {error} = await supabaseClient
-    .from("comments")
-    .insert({
-      post_id:postId,
-      user_id:user.id,
-      content
-    });
+ if(!user){
+  alert("Comment gochuuf Login godhi.");
+  return;
+ }
 
-  if(error){
-    alert(error.message);
-    return;
-  }
+ const {error}=await supabaseClient
+ .from("comments")
+ .insert({
+  post_id:postId,
+  user_id:user.id,
+  content
+ });
 
-  input.value = "";
-  await loadComments(postId,commentsBox);
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ input.value="";
+
+ await loadComments(postId,commentsBox);
 }
 
 async function loadComments(postId,box){
-  if(!box) return;
 
-  const {data,error} = await supabaseClient
-    .from("comments")
-    .select("*")
-    .eq("post_id",postId)
-    .order("created_at",{ascending:true});
+ if(!box)return;
 
-  if(error){
-    box.textContent = "Comments fe'uu hin dandeenye.";
-    return;
-  }
+ const {data,error}=await supabaseClient
+ .from("comments")
+ .select("*")
+ .eq("post_id",postId)
+ .order("created_at",{ascending:true});
 
-  box.innerHTML = "";
+ if(error){
+  box.textContent="Comments fe'uu hin dandeenye.";
+  return;
+ }
 
-  for(const comment of (data || [])){
-    const item = document.createElement("div");
-    item.className = "comment";
-    item.textContent = comment.content;
-    box.appendChild(item);
-  }
+ box.innerHTML="";
+
+ for(const comment of(data||[])){
+
+  const item=document.createElement("div");
+
+  item.className="comment";
+  item.textContent=comment.content;
+
+  box.appendChild(item);
+ }
 }
+
+// FOLLOW
 
 async function followUser(userId){
-  const {data:{user}} = await supabaseClient.auth.getUser();
 
-  if(!user){
-    alert("Follow gochuuf Login godhi.");
-    return;
-  }
+ const {data:{user}}=await supabaseClient.auth.getUser();
 
-  if(user.id === userId){
-    alert("Ofii kee Follow gochuu hin dandeessu.");
-    return;
-  }
+ if(!user){
+  alert("Follow gochuuf Login godhi.");
+  return;
+ }
 
-  const {data:existing,error:checkError} = await supabaseClient
-    .from("followers")
-    .select("id")
-    .eq("follower_id",user.id)
-    .eq("following_id",userId)
-    .maybeSingle();
+ if(user.id===userId){
+  alert("Ofii kee Follow gochuu hin dandeessu.");
+  return;
+ }
 
-  if(checkError){
-    alert(checkError.message);
-    return;
-  }
+ const {data:existing,error:checkError}=await supabaseClient
+ .from("followers")
+ .select("id")
+ .eq("follower_id",user.id)
+ .eq("following_id",userId)
+ .maybeSingle();
 
-  if(existing){
-    const {error} = await supabaseClient
-      .from("followers")
-      .delete()
-      .eq("id",existing.id);
+ if(checkError){
+  alert(checkError.message);
+  return;
+ }
 
-    if(error){
-      alert(error.message);
-      return;
-    }
-  }else{
-    const {error} = await supabaseClient
-      .from("followers")
-      .insert({
-        follower_id:user.id,
-        following_id:userId
-      });
+ if(existing){
 
-    if(error){
-      alert(error.message);
-      return;
-    }
-  }
-
-  await loadPosts();
-}
-
-async function sharePost(post){
-  const shareText = (post.content || "").substring(0,500);
-  const shareUrl = window.location.origin + window.location.pathname + "#community";
-
-  if(navigator.share){
-    try{
-      await navigator.share({
-        title:"GM OROMEDIA",
-        text:shareText,
-        url:shareUrl
-      });
-      return;
-    }catch(error){
-      if(error.name === "AbortError") return;
-    }
-  }
-
-  const whatsappUrl =
-    "https://wa.me/?text=" +
-    encodeURIComponent("GM OROMEDIA\n\n" + shareText + "\n\n" + shareUrl);
-
-  window.open(whatsappUrl,"_blank","noopener,noreferrer");
-}
-
-async function checkUser(){
-  const {data,error} = await supabaseClient.auth.getSession();
+  const {error}=await supabaseClient
+  .from("followers")
+  .delete()
+  .eq("id",existing.id);
 
   if(error){
-    console.error(error.message);
-    return;
+   alert(error.message);
+   return;
   }
 
-  if(data.session){
-    await loadDashboard(data.session.user);
+ }else{
+
+  const {error}=await supabaseClient
+  .from("followers")
+  .insert({
+   follower_id:user.id,
+   following_id:userId
+  });
+
+  if(error){
+   alert(error.message);
+   return;
   }
+ }
+
+ await loadPosts();
+}
+
+// SHARE
+
+async function sharePost(post){
+
+ const shareText=(post.content||"").substring(0,500);
+
+ const shareUrl=window.location.origin+
+ window.location.pathname+"#community";
+
+ if(navigator.share){
+
+  try{
+
+   await navigator.share({
+    title:"GM OROMEDIA",
+    text:shareText,
+    url:shareUrl
+   });
+
+   return;
+
+  }catch(error){
+
+   if(error.name==="AbortError")return;
+  }
+ }
+
+ const whatsappUrl="https://wa.me/?text="+
+ encodeURIComponent("GM OROMEDIA\n\n"+shareText+"\n\n"+shareUrl);
+
+ window.open(whatsappUrl,"_blank","noopener,noreferrer");
+}
+
+// CHECK LOGIN
+
+async function checkUser(){
+
+ const {data,error}=await supabaseClient.auth.getSession();
+
+ if(error){
+  console.error(error.message);
+  return;
+ }
+
+ if(data.session){
+  await loadDashboard(data.session.user);
+ }
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event === "SIGNED_OUT"){
-    location.reload();
-  }
+
+ if(event==="SIGNED_OUT"){
+  location.reload();
+ }
+
 });
 
 checkUser();
+
 </script>
 
 </body>
